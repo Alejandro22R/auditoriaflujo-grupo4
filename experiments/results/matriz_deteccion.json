@@ -1,0 +1,136 @@
+{
+  "matriz": {
+    "semilla": 2026,
+    "instancias": 72,
+    "filas": {
+      "control (correcto)": {
+        "matriz": {
+          "V1_flujo": 0,
+          "V2_corte": 0,
+          "V3_cota": 0,
+          "V4_networkx": 0
+        },
+        "detectado": false
+      },
+      "M1": {
+        "nombre": "sin aristas inversas",
+        "error": "omisión de la red residual inversa",
+        "sutil": false,
+        "matriz": {
+          "V1_flujo": 0,
+          "V2_corte": 1,
+          "V3_cota": 0,
+          "V4_networkx": 1
+        },
+        "instancias_que_lo_rechazan": 1,
+        "detectado": true
+      },
+      "M2": {
+        "nombre": "cuello de botella máximo",
+        "error": "operador (max por min)",
+        "sutil": false,
+        "matriz": {
+          "V1_flujo": 24,
+          "V2_corte": 13,
+          "V3_cota": 0,
+          "V4_networkx": 22
+        },
+        "instancias_que_lo_rechazan": 24,
+        "detectado": true
+      },
+      "M3": {
+        "nombre": "cuello sin última arista",
+        "error": "frontera: índice del camino",
+        "sutil": true,
+        "matriz": {
+          "V1_flujo": 17,
+          "V2_corte": 4,
+          "V3_cota": 0,
+          "V4_networkx": 16
+        },
+        "instancias_que_lo_rechazan": 17,
+        "detectado": true
+      },
+      "M4": {
+        "nombre": "corte con capacidades originales",
+        "error": "red equivocada al extraer el corte",
+        "sutil": false,
+        "matriz": {
+          "V1_flujo": 0,
+          "V2_corte": 45,
+          "V3_cota": 0,
+          "V4_networkx": 0
+        },
+        "instancias_que_lo_rechazan": 45,
+        "detectado": true
+      },
+      "M5": {
+        "nombre": "no actualiza la inversa",
+        "error": "actualización residual incompleta",
+        "sutil": false,
+        "matriz": {
+          "V1_flujo": 45,
+          "V2_corte": 45,
+          "V3_cota": 0,
+          "V4_networkx": 1
+        },
+        "instancias_que_lo_rechazan": 45,
+        "detectado": true
+      },
+      "M6": {
+        "nombre": "adyacencia truncada",
+        "error": "índice: límite del recorrido de aristas",
+        "sutil": true,
+        "matriz": {
+          "V1_flujo": 0,
+          "V2_corte": 26,
+          "V3_cota": 0,
+          "V4_networkx": 26
+        },
+        "instancias_que_lo_rechazan": 26,
+        "detectado": true
+      },
+      "M7": {
+        "nombre": "DFS en vez de BFS",
+        "error": "cambia el orden de búsqueda (equivalente en corrección)",
+        "sutil": false,
+        "matriz": {
+          "V1_flujo": 0,
+          "V2_corte": 0,
+          "V3_cota": 0,
+          "V4_networkx": 0
+        },
+        "instancias_que_lo_rechazan": 0,
+        "detectado": false
+      },
+      "M8": {
+        "nombre": "valor = último aumento",
+        "error": "acumulador: = en lugar de +=",
+        "sutil": false,
+        "matriz": {
+          "V1_flujo": 28,
+          "V2_corte": 28,
+          "V3_cota": 0,
+          "V4_networkx": 28
+        },
+        "instancias_que_lo_rechazan": 28,
+        "detectado": true
+      }
+    }
+  },
+  "clasificacion": {
+    "verdaderos_positivos": [
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M6",
+      "M8"
+    ],
+    "falsos_negativos": [
+      "M7"
+    ],
+    "falso_positivo_en_control": false
+  }
+}

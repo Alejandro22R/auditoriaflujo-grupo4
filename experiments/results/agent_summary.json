@@ -1,0 +1,105 @@
+{
+  "semilla": 2026,
+  "hipotesis": [
+    {
+      "iteracion": 1,
+      "id": "H1",
+      "enunciado": "El flujo de Edmonds-Karp respeta capacidades y conservación.",
+      "estado": "aceptada",
+      "instancias": 72
+    },
+    {
+      "iteracion": 1,
+      "id": "H2",
+      "enunciado": "Existe un corte s-t con capacidad igual al valor del flujo (certificado de optimalidad).",
+      "estado": "aceptada",
+      "instancias": 72
+    },
+    {
+      "iteracion": 1,
+      "id": "H3",
+      "enunciado": "El valor coincide con el de NetworkX en todo el banco.",
+      "estado": "aceptada",
+      "instancias": 72
+    },
+    {
+      "iteracion": 1,
+      "id": "H4",
+      "enunciado": "Edmonds-Karp y Ford-Fulkerson devuelven el mismo valor.",
+      "estado": "aceptada",
+      "instancias": 72
+    },
+    {
+      "iteracion": 1,
+      "id": "H5",
+      "enunciado": "El valor no depende del orden en que se insertan las aristas.",
+      "estado": "aceptada",
+      "instancias": 72
+    },
+    {
+      "iteracion": 1,
+      "id": "H6",
+      "enunciado": "El corte mínimo es único.",
+      "estado": "rechazada",
+      "contraejemplo": "sin_aristas",
+      "detalle": "dos cortes mínimos distintos: S1=[0], S2=[0, 1]",
+      "refina": "H6b"
+    },
+    {
+      "iteracion": 1,
+      "id": "H7",
+      "enunciado": "Edmonds-Karp nunca usa más caminos de aumento que Ford-Fulkerson.",
+      "estado": "rechazada",
+      "contraejemplo": "aleatoria_05",
+      "detalle": "EK usó 5 aumentos y FF 4",
+      "refina": "H7b"
+    },
+    {
+      "iteracion": 1,
+      "id": "H8",
+      "enunciado": "Edmonds-Karp corre en tiempo O(V E^2) en cualquier equipo.",
+      "estado": "sin evidencia",
+      "detalle": "no hay validador para este enunciado"
+    },
+    {
+      "iteracion": 1,
+      "id": "H9",
+      "enunciado": "En la red clásica de 4 vértices con capacidad c, Ford-Fulkerson con DFS usa del orden de 2c aumentos.",
+      "estado": "rechazada",
+      "contraejemplo": "c=10",
+      "detalle": "Ford-Fulkerson con DFS usó 4 aumentos (la afirmación esperaba del orden de 20)",
+      "origen": "afirmación del asistente de IA (Claude) al escribir el banco de instancias"
+    },
+    {
+      "iteracion": 2,
+      "id": "H6b",
+      "enunciado": "El valor de todo corte mínimo es único (aunque el corte no lo sea): los dos cortes extremos tienen la misma capacidad que el flujo.",
+      "estado": "aceptada",
+      "instancias": 72
+    },
+    {
+      "iteracion": 2,
+      "id": "H7b",
+      "enunciado": "Edmonds-Karp usa a lo sumo n*m caminos de aumento.",
+      "estado": "aceptada",
+      "instancias": 72
+    }
+  ],
+  "aceptadas": [
+    "H1",
+    "H2",
+    "H3",
+    "H4",
+    "H5",
+    "H6b",
+    "H7b"
+  ],
+  "rechazadas": [
+    "H6",
+    "H7",
+    "H9"
+  ],
+  "sin_evidencia": [
+    "H8"
+  ]
+}

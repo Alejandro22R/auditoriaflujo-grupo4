@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auditor de flujo · visor interactivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#E8EFEE;--grid:#D4DFDE;--ink:#10303F;--mute:#52707A;--water:#14A3C7;--amber:#F2A900;--bad:#D6336C;--good:#2B8A5E;--panel:#F6FAF9;--line:#C5D4D3}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;min-height:100vh}
+h1,h2,.disp{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif}
+.wrap{max-width:1320px;margin:0 auto;padding:24px 28px 40px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 28px;margin-bottom:18px}
+h1{margin:0;font-size:40px;line-height:1;font-weight:800;letter-spacing:-.025em}
+.lede{margin:8px 0 0;color:var(--mute);max-width:46ch}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:5px;background:var(--panel);border:1px solid var(--line);border-radius:999px}
+.tabs button{font:inherit;font-weight:600;font-size:15px;border:0;background:transparent;color:var(--mute);padding:8px 16px;border-radius:999px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+button:focus-visible,input:focus-visible+label{outline:3px solid var(--amber);outline-offset:2px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+@media(max-width:980px){.main{grid-template-columns:1fr}}
+.stage{position:relative;border-radius:22px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.stage svg{display:block;width:100%;height:auto}
+.gauge{position:absolute;right:22px;top:16px;text-align:right}
+.gauge b{display:block;font:800 64px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.gauge span{font-size:14px;color:var(--mute)}
+.tools{position:absolute;left:18px;bottom:16px;display:flex;gap:8px;flex-wrap:wrap}
+.tools button{font:inherit;font-weight:600;font-size:15px;border-radius:999px;padding:10px 18px;cursor:pointer;border:2px solid var(--ink);background:var(--ink);color:#fff}
+.tools button.alt{background:var(--panel);color:var(--ink)}
+.tools button:disabled{opacity:.35;cursor:default}
+.cap{position:absolute;left:22px;top:16px;max-width:36ch;font-size:14px;color:var(--mute)}
+.rail h2{font-size:18px;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+.rail section{margin-bottom:22px}
+.grp{font-size:13px;font-weight:600;color:var(--mute);margin:12px 0 4px}
+.opt{display:block}
+.opt input{position:absolute;opacity:0}
+.opt label{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;cursor:pointer;border:1px solid transparent}
+.opt label:hover{background:#DCE8E7}
+.opt input:checked+label{background:var(--panel);border-color:var(--ink);font-weight:600}
+.opt .dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);flex:none}
+.opt input:checked+label .dot{background:var(--ink)}
+.desc{font-size:14.5px;color:var(--mute);margin:8px 2px 0}
+#log{list-style:none;margin:0;padding:0;max-height:176px;overflow:auto;font-variant-numeric:tabular-nums}
+#log li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px}
+#log li:first-child{border-top:0}
+#log em{font-style:normal;font-weight:700;color:var(--ink);background:#FBE6A9;border-radius:6px;padding:0 7px;white-space:nowrap}
+.empty{font-size:14.5px;color:var(--mute);margin:0}
+.verdict{display:grid;grid-template-columns:minmax(220px,1.1fr) repeat(4,minmax(0,1fr));gap:14px;margin-top:20px;align-items:stretch}
+@media(max-width:1100px){.verdict{grid-template-columns:repeat(2,minmax(0,1fr))}.verdict .head{grid-column:1/-1}}
+.head{border-radius:20px;padding:18px 20px;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.head .disp{font-size:28px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.head p{margin:0;font-size:14.5px;color:#BFD3D8}
+.head.bad{background:var(--bad)}.head.bad p{color:#FFE3EC}
+.head.good{background:var(--good)}.head.good p{color:#DDF3E8}
+.head.warn{background:var(--amber);color:var(--ink)}.head.warn p{color:#4A3A00}
+.v{border-radius:20px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.v svg{width:38px;height:38px;flex:none}
+.v h3{margin:0;font-size:15px;font-weight:600;line-height:1.3}
+.v p{margin:0;font-size:14px;color:var(--mute)}
+.v.no{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+.v.idle{opacity:.55}
+.foot{margin:22px 0 0;font-size:13.5px;color:var(--mute);max-width:90ch}
+@keyframes flow{to{stroke-dashoffset:-48}}
+.run{animation:flow 1.1s linear infinite}
+@media(prefers-reduced-motion:reduce){.run{animation:none}}
+</style></head><body><div class="wrap">
+<header><div><h1>Auditor de flujo</h1><p class="lede">Mira cómo circula el flujo por la red y cómo cuatro validadores deciden si el resultado es de fiar.</p></div>
+<div class="tabs" id="tabs" role="group" aria-label="Red"></div></header>
+<div class="main">
+<div class="stage"><svg id="g" viewBox="0 0 900 460" role="img" aria-label="Red de flujo dibujada como tuberías: el grosor es la capacidad y el relleno es el flujo"></svg>
+<div class="cap" id="cap"></div>
+<div class="gauge"><b id="gv">0</b><span>flujo enviado</span></div>
+<div class="tools"><button id="step">Siguiente camino</button><button id="all" class="alt">Ejecutar todo</button><button id="rst" class="alt">Reiniciar</button></div></div>
+<aside class="rail">
+<section><h2>Algoritmo</h2><div id="algs"></div><p class="desc" id="desc"></p></section>
+<section><h2>Caminos de aumento</h2><ol id="log"></ol><p class="empty" id="logEmpty">Todavía no hay caminos. Pulsa «Siguiente camino».</p></section>
+</aside></div>
+<div class="verdict"><div class="head" id="head"></div><div style="display:contents" id="vals"></div></div>
+<p class="foot">Cada tubería tiene un grosor según su capacidad y se llena con el flujo; si desborda, la capacidad está violada. Este visor reimplementa los algoritmos en JavaScript solo para mostrarlos. El prototipo oficial, con sus 33 pruebas, NetworkX y el banco de 72 instancias, está en Python. Aquí la referencia independiente es Dinic, y los mutantes M4 y M5 existen solo en el prototipo.</p>
+</div>
+<script>
+const PRE=[
+{id:"cuello",name:"Cuello al final",tab:"Cuello al final",n:4,s:0,t:3,pos:[[100,210],[330,110],[570,110],[800,210]],E:[[0,1,9],[1,2,9],[2,3,4],[0,3,3]],tip:"Flujo máximo 7. Prueba M3: devuelve 12 y V1 y V4 lo rechazan, pero el certificado V2 no."},
+{id:"clasica",name:"Clásica de 4 vértices",tab:"Clásica",n:4,s:0,t:3,pos:[[100,210],[400,90],[400,330],[800,210]],E:[[0,1,10],[0,2,10],[1,3,10],[2,3,10],[1,2,1]],tip:"Flujo máximo 20. Con DFS (M7) el resultado también es correcto: ningún validador lo rechaza."},
+{id:"inversa",name:"Requiere arista inversa",tab:"Arista inversa",n:6,s:0,t:5,pos:[[80,210],[260,100],[260,320],[540,320],[540,100],[820,210]],E:[[0,1,1],[0,2,1],[1,3,1],[1,4,1],[2,3,1],[3,5,1],[4,5,1]],tip:"Flujo máximo 2, solo alcanzable usando una arista inversa. Prueba M1: se queda en 1 y V2 y V4 lo rechazan."},
+{id:"clrs",name:"Red de libro",tab:"Red de libro",n:6,s:0,t:5,pos:[[80,210],[300,90],[300,330],[580,90],[580,330],[820,210]],E:[[0,1,16],[0,2,13],[1,2,10],[2,1,4],[1,3,12],[3,2,9],[2,4,14],[4,3,7],[3,5,20],[4,5,4]],tip:"Flujo máximo 23, con aristas en ambos sentidos entre los vértices 1 y 2."}];
+const ALG={
+ek:{n:"Edmonds-Karp (correcto)",d:"Búsqueda en anchura: siempre el camino con menos aristas; cuello de botella mínimo; aristas inversas en la red residual."},
+m1:{n:"M1 · sin aristas inversas",d:"Error sembrado: la búsqueda ignora las aristas inversas de la red residual, así que puede quedarse en un flujo factible pero no máximo.",fwd:true},
+m2:{n:"M2 · cuello de botella máximo",d:"Error sembrado: usa el máximo en lugar del mínimo para el cuello de botella, y envía más flujo del que cabe.",bott:"max"},
+m3:{n:"M3 · cuello sin última arista",d:"Error sembrado (sutil): al calcular el cuello de botella olvida la última arista del camino.",bott:"nolast"},
+m6:{n:"M6 · adyacencia truncada",d:"Error sembrado (sutil): al explorar cada vértice se salta su última arista.",trunc:true},
+m7:{n:"M7 · DFS en vez de BFS",d:"Cambia la búsqueda en anchura por profundidad (Ford-Fulkerson). Sigue siendo correcto: es el mutante que sobrevive a los validadores.",dfs:true},
+m8:{n:"M8 · valor = último aumento",d:"Error sembrado: declara como valor del flujo solo el último aumento y no la suma.",last:true}};
+let S;let preIdx=0,algKey="ek";
+function init(){
+ const p=PRE[preIdx],A=ALG[algKey];
+ const E=p.E.map(([u,v,c])=>({u,v,cap:c,flow:0}));
+ const adj=Array.from({length:p.n},()=>[]);
+ E.forEach((e,i)=>{adj[e.u].push(2*i);adj[e.v].push(2*i+1)});
+ S={p,A,E,adj,total:0,last:0,aug:0,done:false,path:[],log:[],stopped:false};
+ draw();panel();
+}
+const res=a=>{const e=S.E[a>>1];return a&1?e.flow:e.cap-e.flow};
+const head=a=>{const e=S.E[a>>1];return a&1?e.u:e.v};
+const tail=a=>{const e=S.E[a>>1];return a&1?e.v:e.u};
+function findPath(){
+ const {n,s,t}=S.p,A=S.A,par=Array(n).fill(-1),seen=Array(n).fill(false);seen[s]=true;
+ const nb=u=>{let l=S.adj[u];if(A.trunc)l=l.slice(0,-1);return l.filter(a=>!(A.fwd&&(a&1))&&res(a)>0)};
+ if(A.dfs){const go=u=>{if(u===t)return true;for(const a of nb(u)){const v=head(a);if(!seen[v]){seen[v]=true;par[v]=a;if(go(v))return true}}return false};if(!go(s))return null}
+ else{const q=[s];while(q.length&&!seen[t]){const u=q.shift();for(const a of nb(u)){const v=head(a);if(!seen[v]){seen[v]=true;par[v]=a;q.push(v)}}}if(!seen[t])return null}
+ const path=[];let v=t;while(v!==s){const a=par[v];path.unshift(a);v=tail(a)}return path;
+}
+function stepOnce(){
+ if(S.done)return;
+ if(S.aug>=400){S.done=true;S.stopped=true;finish();return}
+ const path=findPath();
+ if(!path){S.done=true;S.path=[];finish();return}
+ const r=path.map(res),A=S.A;
+ let b=A.bott==="max"?Math.max(...r):A.bott==="nolast"&&r.length>1?Math.min(...r.slice(0,-1)):Math.min(...r);
+ path.forEach(a=>{S.E[a>>1].flow+=(a&1?-b:b)});
+ S.total+=b;S.last=b;S.aug++;S.path=path;
+ S.log.push([[S.p.s,...path.map(head)].join("→"),b]);
+ draw();panel();
+}
+function runAll(){let g=0;while(!S.done&&g++<500)stepOnce();}
+function reach(){const {n,s}=S.p,seen=Array(n).fill(false);seen[s]=true;const q=[s];
+ while(q.length){const u=q.shift();for(const a of S.adj[u]){if(res(a)>0&&!seen[head(a)]){seen[head(a)]=true;q.push(head(a))}}}return seen}
+function dinic(p){
+ const E=[],adj=Array.from({length:p.n},()=>[]);
+ p.E.forEach(([u,v,c])=>{adj[u].push(E.length);E.push({to:v,c});adj[v].push(E.length);E.push({to:u,c:0})});
+ let flow=0;
+ while(true){
+  const lv=Array(p.n).fill(-1);lv[p.s]=0;const q=[p.s];
+  while(q.length){const u=q.shift();for(const i of adj[u])if(E[i].c>0&&lv[E[i].to]<0){lv[E[i].to]=lv[u]+1;q.push(E[i].to)}}
+  if(lv[p.t]<0)return flow;
+  const it=Array(p.n).fill(0);
+  const dfs=(u,f)=>{if(u===p.t)return f;for(;it[u]<adj[u].length;it[u]++){const i=adj[u][it[u]],v=E[i].to;
+   if(E[i].c>0&&lv[v]===lv[u]+1){const d=dfs(v,Math.min(f,E[i].c));if(d>0){E[i].c-=d;E[i^1].c+=d;return d}}}return 0};
+  let f;while((f=dfs(p.s,1e9))>0)flow+=f;
+ }
+}
+
+function finish(){
+ const {n,s,t}=S.p,declared=S.A.last?S.last:S.total,V=[];
+ // V1
+ let m1=null;
+ for(const e of S.E){if(e.flow>e.cap){m1=`capacidad violada en ${e.u}→${e.v}: flujo ${e.flow}, capacidad ${e.cap}`;break}if(e.flow<0){m1=`flujo negativo en ${e.u}→${e.v}: ${e.flow}`;break}}
+ const net=Array(n).fill(0);S.E.forEach(e=>{net[e.u]+=e.flow;net[e.v]-=e.flow});
+ if(!m1)for(let v=0;v<n;v++)if(v!==s&&v!==t&&net[v]!==0){m1=`conservación violada en el vértice ${v}`;break}
+ if(!m1&&net[s]!==declared)m1=`valor declarado ${declared} distinto del flujo neto ${net[s]}`;
+ V.push({id:"V1",q:"¿Respeta capacidades y conserva el flujo?",ok:!m1,msg:m1||"capacidades, conservación y valor coherentes"});
+ // V2
+ const seen=reach();S.cutS=null;let m2=null;
+ if(seen[t])m2="queda un camino de aumento en la red residual: el flujo no es máximo y no hay corte de igual capacidad";
+ else{let c=0;S.cutE=[];S.E.forEach((e,i)=>{if(seen[e.u]&&!seen[e.v]){c+=e.cap;S.cutE.push(i)}});S.cutS=seen;S.cutC=c;
+  if(c!==declared)m2=`el corte tiene capacidad ${c}, distinta del valor declarado ${declared}`}
+ V.push({id:"V2",q:"¿Existe un corte de igual capacidad?",ok:!m2,msg:m2||`corte de capacidad ${S.cutC} = valor ${declared}`});
+ // V3
+ const bound=n*S.E.length;
+ V.push({id:"V3",q:"¿Hizo un número razonable de pasos?",ok:S.aug<=bound&&!S.stopped,msg:S.stopped?"detenido: demasiados aumentos":`${S.aug} aumentos, cota n·m = ${bound}`});
+ // V4
+ const ref=dinic(S.p);
+ V.push({id:"V4",q:"¿Coincide con una referencia independiente?",ok:ref===declared,msg:ref===declared?`valor ${declared} = referencia ${ref} (Dinic)`:`valor ${declared} distinto de la referencia independiente ${ref}`});
+ S.V=V;S.declared=declared;S.ref=ref;
+ draw();panel();
+}
+
+
+const $=id=>document.getElementById(id);
+function pw(c){return 8+24*Math.sqrt(c/20)}
+function draw(){
+ const {p,E}=S,R=30;
+ const inPath=new Set(S.path.map(a=>a>>1)),cut=new Set(S.cutE||[]);
+ const pair=e=>E.some(f=>f.u===e.v&&f.v===e.u);
+ let pipes="",labels="",chev="";
+ E.forEach((e,i)=>{
+  const [x1,y1]=p.pos[e.u],[x2,y2]=p.pos[e.v];
+  let dx=x2-x1,dy=y2-y1;const L=Math.hypot(dx,dy);dx/=L;dy/=L;
+  const w=pw(e.cap),paired=pair(e);
+  let nx=-dy,ny=dx;
+  const shift=paired?w/2+4:0;
+  if(!paired&&(ny>0||(ny===0&&nx<0))){nx=-nx;ny=-ny}
+  const ax=x1+nx*shift,ay=y1+ny*shift,bx=x2+nx*shift,by=y2+ny*shift;
+  const viol=e.flow>e.cap||e.flow<0,isCut=cut.has(i),f=Math.max(0,Math.min(1,e.flow/e.cap));
+  const rim=viol?"#D6336C":isCut?"#D6336C":"#7E9BA2";
+  pipes+=`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="${rim}" stroke-width="${w+6}" ${isCut?'stroke-dasharray="16 7"':""}/>`;
+  pipes+=`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="#F6FAF9" stroke-width="${w}"/>`;
+  if(viol)pipes+=`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="#D6336C" stroke-opacity=".85" stroke-width="${w-2}"/>`;
+  else if(f>0)pipes+=`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" pathLength="1" stroke="#14A3C7" stroke-width="${Math.max(4,w-6)}" stroke-dasharray="${f} 1.01"/>`;
+  if(inPath.has(i))pipes+=`<line class="run" x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="#F2A900" stroke-width="${Math.max(4,w-8)}" stroke-dasharray="16 10"/>`;
+  const cx=ax+(bx-ax)*.58,cy=ay+(by-ay)*.58,s=Math.max(7,w/2.4);
+  chev+=`<path d="M${cx+dx*s},${cy+dy*s} L${cx-dx*s*.6+nx*s},${cy-dy*s*.6+ny*s} L${cx-dx*s*.6-nx*s},${cy-dy*s*.6-ny*s}Z" fill="#10303F" fill-opacity=".8"/>`;
+  const off=shift+w/2+19,mx=(x1+x2)/2+nx*off,my=(y1+y2)/2+ny*off,tx=`${e.flow}/${e.cap}`,tw=tx.length*10+20;
+  const bad=viol||isCut;
+  labels+=`<rect x="${mx-tw/2}" y="${my-14}" width="${tw}" height="28" rx="14" fill="${bad?"#D6336C":"#E8EFEE"}" stroke="${bad?"#D6336C":"#10303F"}" stroke-width="1.5"/><text x="${mx}" y="${my+5.5}" text-anchor="middle" font-size="15.5" font-weight="700" fill="${bad?"#fff":"#10303F"}" style="font-variant-numeric:tabular-nums">${tx}</text>`;
+ });
+ let nodes="";
+ p.pos.forEach(([x,y],v)=>{
+  const isst=v===p.s||v===p.t,inS=S.cutS&&S.cutS[v];
+  nodes+=`<circle cx="${x}" cy="${y}" r="${R}" fill="${isst?"#10303F":inS?"#BDE5F0":"#F6FAF9"}" stroke="#10303F" stroke-width="4"/><text x="${x}" y="${y+8}" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="24" font-weight="800" fill="${isst?"#fff":"#10303F"}">${v}</text>`;
+  if(isst)nodes+=`<text x="${x}" y="${y+R+24}" text-anchor="middle" font-size="15" fill="#52707A">${v===p.s?"fuente":"sumidero"}</text>`;
+ });
+ const grid=`<defs><pattern id="gr" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#D4DFDE" stroke-width="1"/></pattern></defs><rect width="900" height="460" fill="url(#gr)"/>`;
+ $("g").innerHTML=grid+pipes+chev+nodes+labels;
+ $("gv").textContent=S.total;
+}
+function mark(ok,idle){
+ if(idle)return `<svg viewBox="0 0 38 38"><circle cx="19" cy="19" r="16" fill="none" stroke="#7E9BA2" stroke-width="3" stroke-dasharray="4 5"/></svg>`;
+ return ok?`<svg viewBox="0 0 38 38"><circle cx="19" cy="19" r="18" fill="#2B8A5E"/><path d="M11 19.5l5.5 5.5L27 13" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+ :`<svg viewBox="0 0 38 38"><circle cx="19" cy="19" r="18" fill="#D6336C"/><path d="M12.5 12.5l13 13M25.5 12.5l-13 13" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg>`;
+}
+const VQ=[["V1","Capacidades y conservación","¿Respeta capacidades y conserva el flujo?"],["V2","Corte de igual capacidad","¿Existe un corte de igual capacidad?"],["V3","Número de pasos","¿Hizo un número razonable de pasos?"],["V4","Referencia independiente","¿Coincide con una referencia independiente?"]];
+function panel(){
+ const A=S.A,p=S.p;
+ $("desc").textContent=A.d;
+ $("cap").textContent=S.done?"":p.tip;
+ const L=S.log.slice(-40);
+ $("log").innerHTML=S.log.length?(S.log.length>40?"<li>…</li>":"")+L.map(x=>`<li><span>${x[0]}</span><em>cuello ${x[1]}</em></li>`).join(""):"";
+ $("logEmpty").style.display=S.log.length?"none":"block";
+ $("log").scrollTop=1e9;
+ $("step").disabled=S.done;$("all").disabled=S.done;
+ const H=$("head");let cls="",t1="",t2="";
+ if(!S.done){t1="Esperando al algoritmo";t2="Avanza camino por camino o ejecuta todo; al terminar, cuatro validadores revisan el resultado."}
+ else{
+  const bad=S.V.filter(x=>!x.ok).map(x=>x.id);
+  if(bad.length){cls="bad";t1="Rechazado";t2=`Lo rechazan ${bad.join(" y ")}. Valor declarado ${S.declared}, referencia ${S.ref}.`}
+  else if(algKey==="ek"){cls="good";t1="Aceptado";t2=`El flujo ${S.declared} viene con un corte de la misma capacidad.`}
+  else if(algKey==="m7"){cls="warn";t1="Nadie lo rechaza";t2="M7 sobrevive: devuelve flujos correctos con otra búsqueda. Es el falso negativo que documentamos."}
+  else{cls="warn";t1="Pasa en esta red";t2="El error de este mutante no se manifiesta aquí. Prueba otra red."}
+ }
+ H.className="head "+cls;H.innerHTML=`<div class="disp">${t1}</div><p>${t2}</p>`;
+ $("vals").innerHTML=VQ.map((q,i)=>{const r=S.done?S.V[i]:null;
+  return `<div class="v ${r?(r.ok?"":"no"):"idle"}">${mark(r&&r.ok,!r)}<h3>${q[0]} · ${q[2]}</h3><p>${r?r.msg:q[1]}</p></div>`}).join("");
+}
+function build(){
+ $("tabs").innerHTML=PRE.map((p,i)=>`<button type="button" aria-pressed="${i===preIdx}" data-i="${i}">${p.tab}</button>`).join("");
+ $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{preIdx=+b.dataset.i;build();init()});
+ const grp=(title,keys)=>`<div class="grp">${title}</div>`+keys.map(k=>`<div class="opt"><input type="radio" name="alg" id="a_${k}" value="${k}" ${k===algKey?"checked":""}><label for="a_${k}"><span class="dot"></span>${ALG[k].n}</label></div>`).join("");
+ $("algs").innerHTML=grp("Correcto",["ek"])+grp("Con un error sembrado",["m1","m2","m3","m6","m7","m8"]);
+ $("algs").querySelectorAll("input").forEach(i=>i.onchange=()=>{algKey=i.value;init()});
+}
+$("rst").onclick=init;$("step").onclick=stepOnce;$("all").onclick=runAll;
+build();init();
+
+</script></body></html>
