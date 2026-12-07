@@ -69,6 +69,9 @@ class FlowResult:
     augmentations: int
     scans: int
     flows: list[int] = field(default_factory=list)
+    # Traza de cada aumento: (aristas del camino en orden s -> t, cantidad empujada).
+    # Una arista e es directa si e es par (índice e // 2 en edges()) e inversa si es impar.
+    trace: list[tuple[list[int], int]] = field(default_factory=list)
 
 
 @dataclass
@@ -83,6 +86,16 @@ def _check_terminals(net: FlowNetwork, s: int, t: int) -> None:
         raise ValueError("fuente o sumidero fuera de rango")
     if s == t:
         raise ValueError("la fuente y el sumidero deben ser distintos")
+
+
+def path_edges(net: FlowNetwork, parent_edge: list[int], s: int, t: int) -> list[int]:
+    """Aristas del camino s -> t guardado en parent_edge, en orden desde s."""
+    path, v = [], t
+    while v != s:
+        e = parent_edge[v]
+        path.append(e)
+        v = net.to[e ^ 1]
+    return path[::-1]
 
 
 def _augment(net: FlowNetwork, parent_edge: list[int], s: int, t: int) -> int:
@@ -150,14 +163,17 @@ def _find_path_bfs(net: FlowNetwork, s: int, t: int, counter: list[int]):
 def _run(net: FlowNetwork, s: int, t: int, finder) -> FlowResult:
     _check_terminals(net, s, t)
     net.reset()
-    value, augmentations, counter = 0, 0, [0]
+    value, augmentations, counter, trace = 0, 0, [0], []
     while True:
         parent_edge = finder(net, s, t, counter)
         if parent_edge is None:
             break
-        value += _augment(net, parent_edge, s, t)
+        path = path_edges(net, parent_edge, s, t)
+        b = _augment(net, parent_edge, s, t)
+        trace.append((path, b))
+        value += b
         augmentations += 1
-    return FlowResult(value, augmentations, counter[0], net.flows())
+    return FlowResult(value, augmentations, counter[0], net.flows(), trace)
 
 
 def ford_fulkerson(net: FlowNetwork, s: int, t: int) -> FlowResult:

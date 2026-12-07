@@ -56,6 +56,13 @@
     },
     {
       "iteracion": 1,
+      "id": "H10",
+      "enunciado": "Cada camino de aumento de Edmonds-Karp es un camino más corto de la red residual en su momento.",
+      "estado": "aceptada",
+      "instancias": 72
+    },
+    {
+      "iteracion": 1,
       "id": "H8",
       "enunciado": "Edmonds-Karp corre en tiempo O(V E^2) en cualquier equipo.",
       "estado": "sin evidencia",
@@ -91,6 +98,7 @@
     "H3",
     "H4",
     "H5",
+    "H10",
     "H6b",
     "H7b"
   ],

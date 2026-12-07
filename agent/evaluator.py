@@ -8,12 +8,14 @@ from validators.cut_validator import validate_cut_certificate
 from validators.flow_validator import validate_flow
 from validators.reference import validate_against_reference
 from validators.report import make_report
+from validators.shortest_path_validator import validate_shortest_paths
 
 VALIDATORS = {
     "V1_flujo": validate_flow,
     "V2_corte": validate_cut_certificate,
     "V3_cota": validate_augmentation_bound,
     "V4_networkx": validate_against_reference,
+    "V5_camino_corto": validate_shortest_paths,
 }
 
 

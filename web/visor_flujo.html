@@ -45,7 +45,7 @@ button:focus-visible,input:focus-visible+label{outline:3px solid var(--amber);ou
 #log li:first-child{border-top:0}
 #log em{font-style:normal;font-weight:700;color:var(--ink);background:#FBE6A9;border-radius:6px;padding:0 7px;white-space:nowrap}
 .empty{font-size:14.5px;color:var(--mute);margin:0}
-.verdict{display:grid;grid-template-columns:minmax(220px,1.1fr) repeat(4,minmax(0,1fr));gap:14px;margin-top:20px;align-items:stretch}
+.verdict{display:grid;grid-template-columns:minmax(220px,1.1fr) repeat(5,minmax(0,1fr));gap:12px;margin-top:20px;align-items:stretch}
 @media(max-width:1100px){.verdict{grid-template-columns:repeat(2,minmax(0,1fr))}.verdict .head{grid-column:1/-1}}
 .head{border-radius:20px;padding:18px 20px;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:center;gap:6px}
 .head .disp{font-size:28px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
@@ -63,20 +63,171 @@ button:focus-visible,input:focus-visible+label{outline:3px solid var(--amber);ou
 @keyframes flow{to{stroke-dashoffset:-48}}
 .run{animation:flow 1.1s linear infinite}
 @media(prefers-reduced-motion:reduce){.run{animation:none}}
+
+/* ---- v2: producto ---- */
+.brand{display:flex;align-items:center;gap:14px}
+.mark{width:46px;height:46px;flex:none}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.modes{display:flex;gap:4px;padding:5px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.modes button{font:inherit;font-weight:600;font-size:15px;border:0;background:transparent;color:var(--mute);padding:9px 16px;border-radius:10px;cursor:pointer}
+.modes button[aria-pressed=true]{background:var(--ink);color:#fff}
+.demoBtn{font:inherit;font-weight:700;font-size:15px;border:2px solid var(--amber);background:var(--amber);color:var(--ink);padding:9px 18px;border-radius:14px;cursor:pointer}
+.demoBtn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.scene{display:none;margin:0 0 16px;border-radius:18px;background:var(--ink);color:#fff;padding:16px 20px;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.scene.on{display:flex}
+.scene .k{font:700 13px/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:.04em;color:#8FD3E6;margin-bottom:6px}
+.scene .t{font:800 22px/1.2 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em}
+.scene .d{margin:4px 0 0;color:#BFD3D8;font-size:15px;max-width:70ch}
+.scene .nav{display:flex;gap:8px;align-items:center}
+.scene .nav button{font:inherit;font-weight:700;border-radius:12px;padding:9px 16px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
+.scene .nav button.go{background:#fff;color:var(--ink)}
+.scene .nav button:disabled{opacity:.35;cursor:default}
+.scene .dots{display:flex;gap:6px;margin-right:6px}
+.scene .dots i{width:9px;height:9px;border-radius:50%;background:#46687A}.scene .dots i.on{background:var(--amber)}
+#log li{flex-wrap:wrap;align-items:center}
+#log li .sp{flex:1 1 100%;font-size:12.5px;color:var(--mute);margin-top:-2px}
+#log li .sp.no{color:var(--bad);font-weight:700}
+#log li .sp.ok::before{content:"\2713  ";color:var(--good);font-weight:700}
+#log li .sp.no::before{content:"\2717  ";font-weight:700}
+.cert{border-radius:16px;border:1px solid var(--line);background:var(--panel);padding:14px 16px;font-size:14.5px}
+.cert b.eq{display:block;font:800 22px/1.2 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.cert.badc{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+.cert.okc{border-color:var(--good);box-shadow:inset 0 0 0 1px var(--good)}
+.cert p{margin:4px 0 0;color:var(--mute)}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 60%,rgba(16,48,63,.06))}
+.stage .gauge,.stage .tools,.stage .cap{z-index:2}
+.gauge{background:rgba(246,250,249,.86);padding:8px 14px;border-radius:16px;border:1px solid var(--line)}
+.view[hidden]{display:none}
+.vtitle{font:800 30px/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+.vlede{color:var(--mute);margin:0 0 18px;max-width:75ch}
+.mx{width:100%;border-collapse:separate;border-spacing:0 6px;font-variant-numeric:tabular-nums}
+.mx th{font-size:13px;font-weight:600;color:var(--mute);text-align:left;padding:0 10px 4px}
+.mx th.c,.mx td.c{text-align:center}
+.mx td{background:var(--panel);padding:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mx td:first-child{border-left:1px solid var(--line);border-radius:14px 0 0 14px;font-weight:600}
+.mx td:last-child{border-right:1px solid var(--line);border-radius:0 14px 14px 0}
+.mx td.n{font:800 18px/1 "Bricolage Grotesque",sans-serif;width:92px}
+.mx tr.eq td{background:#E3EEF7}.mx tr.ctl td{background:#E1F1E8}
+.chipx{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.chipx.tp{background:#FBE0EA;color:#9B1B49}.chipx.eq{background:#CFE3F4;color:#0D4A75}.chipx.ok{background:#CBEBD9;color:#1C6B46}
+.mxnote{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}
+.mxnote div{border-radius:16px;border:1px solid var(--line);background:var(--panel);padding:14px 16px;font-size:14.5px;color:var(--mute)}
+.mxnote b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:4px}
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 22px}
+@media(max-width:900px){.pipe{grid-template-columns:1fr 1fr}}
+.pipe div{position:relative;border-radius:16px;background:var(--ink);color:#fff;padding:14px 16px;font-size:14px;color:#BFD3D8}
+.pipe div b{display:block;font:800 18px/1.1 "Bricolage Grotesque",sans-serif;color:#fff;margin-bottom:4px}
+.pipe div:not(:last-child)::after{content:"";position:absolute;right:-11px;top:50%;width:12px;height:4px;background:var(--water);z-index:1}
+.hyps{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.hy{border-radius:16px;border:1px solid var(--line);background:var(--panel);padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.hy .id{display:flex;justify-content:space-between;align-items:center;font:800 20px/1 "Bricolage Grotesque",sans-serif}
+.hy p{margin:0;font-size:14.5px}
+.hy small{color:var(--mute);font-size:13px}
+.hy.rech{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+.hy.sin{border-style:dashed}
+.hy .ia{font-size:12.5px;font-weight:700;color:#7A4B00;background:#FBE6A9;border-radius:8px;padding:3px 8px;align-self:flex-start}
+h3.it{font:700 16px/1 "Instrument Sans",system-ui,sans-serif;color:var(--mute);margin:20px 0 10px}
+.lcol{min-width:0;display:flex;flex-direction:column;gap:18px}
+.under{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
+.under h2{font-size:18px;margin:0 0 8px;font-weight:700}
+@media(max-width:720px){.under{grid-template-columns:1fr}}
+#log{max-height:210px}
+@media(max-width:720px){.stage{display:flex;flex-direction:column;padding-bottom:14px}.stage .cap,.stage .gauge,.stage .tools{position:static;margin:10px 14px 0;max-width:none}.stage .gauge{order:-1;align-self:flex-start;text-align:left}.stage .gauge b{font-size:44px}.stage::after{display:none}.h1,h1{font-size:30px}}
+
+.tgrid{display:grid;grid-template-columns:300px 1fr;gap:18px;align-items:start}
+.tlist{display:flex;flex-direction:column;gap:8px}
+.tcmd{font:inherit;text-align:left;border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:14px;padding:12px 14px;cursor:pointer}
+.tcmd b{display:block;font-size:15px}.tcmd span{display:block;color:var(--mute);font-size:13.5px;line-height:1.35;margin-top:3px}
+.tcmd code{display:block;font:600 12.5px/1.3 ui-monospace,Consolas,Menlo,monospace;color:var(--ink);background:#E3ECEB;border-radius:6px;padding:3px 7px;margin-top:6px;overflow-wrap:anywhere}
+.tcmd[aria-pressed=true]{border-color:var(--ink);background:#fff}
+.tcmd.next{border-color:var(--amber)}
+.twin{border-radius:16px;overflow:hidden;background:#0C1B22;border:1px solid #0C1B22}
+.tbar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#16303B;color:#9DB8C0;font-size:13px}
+.tbar i{width:11px;height:11px;border-radius:50%;background:#3C5963}.tbar span{margin-left:8px}
+.tscr{margin:0;padding:16px 18px;min-height:380px;max-height:62vh;overflow:auto;color:#D8E6E8;font:14px/1.55 ui-monospace,Consolas,Menlo,monospace;white-space:pre-wrap;word-break:break-word}
+.tscr .pr{color:#8FD3E6}.tscr .ok{color:#6FD1A0;font-weight:700}.tscr .no{color:#FF7FA8;font-weight:700}.tscr .wa{color:#F5C85A;font-weight:700}
+.tscr .cur{display:inline-block;width:8px;height:1.1em;background:#D8E6E8;vertical-align:text-bottom;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.ttools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;background:#16303B}
+.ttools button{font:inherit;font-weight:600;font-size:14px;border-radius:999px;padding:8px 16px;cursor:pointer;border:2px solid #8FD3E6;background:transparent;color:#D8E6E8}
+.ttools button.go{background:#fff;border-color:#fff;color:var(--ink)}
+.ttools button:disabled{opacity:.45;cursor:default}
+#tHint{color:#9DB8C0;font-size:13px;margin-left:auto}
+@media (max-width:900px){.tgrid{grid-template-columns:1fr}.tscr{font-size:12.5px}#tHint{display:none}}
+@media (prefers-reduced-motion:reduce){.tscr .cur{animation:none}}
+
+.lgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin:0 0 16px}
+@media(max-width:900px){.lgrid{grid-template-columns:1fr}}
+.lside{display:flex;flex-direction:column;gap:12px}
+.lsteps{display:flex;flex-direction:column;gap:8px}
+.lsteps button{font:inherit;font-weight:600;font-size:15px;border-radius:12px;padding:10px 16px;cursor:pointer;border:2px solid var(--ink);background:var(--panel);color:var(--ink);text-align:left}
+.lsteps button.go{background:var(--ink);color:#fff}
+.lsteps button.alt{border-color:var(--line);color:var(--mute)}
+.lsteps button:disabled{opacity:.4;cursor:default}
+.llog{list-style:none;margin:0;padding:0}
+.llog li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px}
+.llog em{font-style:normal;font-weight:700;background:#FBE6A9;border-radius:6px;padding:0 7px;white-space:nowrap}
+.lcaps{border-radius:18px;border:1px solid var(--line);background:var(--panel);padding:14px 18px;margin:0 0 16px}
+.lch{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:10px;font-size:14.5px;color:var(--mute)}
+.lch b{color:var(--ink);font-size:15.5px}.lch button{margin-left:auto;font:inherit;font-weight:600;font-size:14px;border-radius:10px;padding:6px 12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.lcg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.lcg label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14.5px;border:1px solid var(--line);border-radius:12px;padding:6px 10px;background:#fff}
+.lcg input{font:inherit;font-weight:700;width:64px;border:2px solid var(--line);border-radius:8px;padding:4px 6px;text-align:right;color:var(--ink);background:var(--panel)}
+.lcg input:focus-visible{outline:3px solid var(--amber);outline-offset:1px}
+#lvals{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:0 0 16px}
+.lcon{border-radius:18px;padding:16px 20px;background:var(--panel);border:1px solid var(--line);font-size:15px;color:var(--mute);max-width:none}
+.lcon b{color:var(--ink)}
+.lcon.bad{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}.lcon.good{border-color:var(--good);box-shadow:inset 0 0 0 1px var(--good)}
+.lcon p{margin:0 0 6px}.lcon p:last-child{margin:0}
 </style></head><body><div class="wrap">
-<header><div><h1>Auditor de flujo</h1><p class="lede">Mira cómo circula el flujo por la red y cómo cuatro validadores deciden si el resultado es de fiar.</p></div>
-<div class="tabs" id="tabs" role="group" aria-label="Red"></div></header>
+<header><div class="brand"><svg class="mark" viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" rx="13" fill="#10303F"/><path d="M8 17h18a6 6 0 0 1 6 6v0a6 6 0 0 0 6 6h2" fill="none" stroke="#14A3C7" stroke-width="7" stroke-linecap="round"/><path d="M8 29h10" fill="none" stroke="#F2A900" stroke-width="4" stroke-linecap="round"/><circle cx="38" cy="29" r="3.2" fill="#fff"/></svg>
+<div><h1>Auditor de flujo</h1><p class="lede">Un agente que revisa Edmonds-Karp: mira el flujo circular y cómo cinco validadores deciden si el resultado es de fiar.</p></div></div>
+<div class="top"><div class="modes" id="modes" role="group" aria-label="Vista"><button type="button" data-v="visor" aria-pressed="true">Visor</button><button type="button" data-v="matriz" aria-pressed="false">Matriz de detección</button><button type="button" data-v="agente" aria-pressed="false">Agente</button><button type="button" data-v="logistica" aria-pressed="false">Ejemplo</button><button type="button" data-v="terminal" aria-pressed="false">Terminal</button></div>
+<button type="button" class="demoBtn" id="demoBtn" aria-pressed="false">Demo guiada</button></div></header>
+<div class="scene" id="scene" aria-live="polite"></div>
+<div class="view" id="vVisor">
+<div class="tabs" id="tabs" role="group" aria-label="Red" style="display:inline-flex;margin-bottom:14px"></div>
 <div class="main">
-<div class="stage"><svg id="g" viewBox="0 0 900 460" role="img" aria-label="Red de flujo dibujada como tuberías: el grosor es la capacidad y el relleno es el flujo"></svg>
+<div class="lcol"><div class="stage"><svg id="g" viewBox="0 0 900 460" role="img" aria-label="Red de flujo dibujada como tuberías: el grosor es la capacidad y el relleno es el flujo"></svg>
 <div class="cap" id="cap"></div>
 <div class="gauge"><b id="gv">0</b><span>flujo enviado</span></div>
 <div class="tools"><button id="step">Siguiente camino</button><button id="all" class="alt">Ejecutar todo</button><button id="rst" class="alt">Reiniciar</button></div></div>
+<div class="under"><section><h2>Certificado</h2><div class="cert" id="cert"><p style="margin:0">Aparece al terminar: el corte cuya capacidad es igual al flujo.</p></div></section>
+<section><h2>Caminos de aumento</h2><ol id="log"></ol><p class="empty" id="logEmpty">Todavía no hay caminos. Pulsa «Siguiente camino».</p></section>
+</div></div>
 <aside class="rail">
 <section><h2>Algoritmo</h2><div id="algs"></div><p class="desc" id="desc"></p></section>
-<section><h2>Caminos de aumento</h2><ol id="log"></ol><p class="empty" id="logEmpty">Todavía no hay caminos. Pulsa «Siguiente camino».</p></section>
 </aside></div>
 <div class="verdict"><div class="head" id="head"></div><div style="display:contents" id="vals"></div></div>
-<p class="foot">Cada tubería tiene un grosor según su capacidad y se llena con el flujo; si desborda, la capacidad está violada. Este visor reimplementa los algoritmos en JavaScript solo para mostrarlos. El prototipo oficial, con sus 33 pruebas, NetworkX y el banco de 72 instancias, está en Python. Aquí la referencia independiente es Dinic, y los mutantes M4 y M5 existen solo en el prototipo.</p>
+</div>
+<p class="foot" id="footv">Cada tubería tiene un grosor según su capacidad y se llena con el flujo; si desborda, la capacidad está violada. Este visor reimplementa los algoritmos en JavaScript solo para mostrarlos. El prototipo oficial, con sus 63 pruebas, NetworkX y el banco de 72 instancias, está en Python. Aquí la referencia independiente es Dinic, y los mutantes M4 y M5 existen solo en el prototipo. Las pestañas «Matriz de detección» y «Agente» muestran datos reales de la corrida con semilla 2026. Atajos: espacio avanza un camino, Enter ejecuta todo, R reinicia; en la demo guiada, las flechas cambian de escena y, tras la cuarta, pasan a la pestaña Terminal, donde Enter ejecuta el siguiente comando.</p>
+<div class="view" id="vMatriz" hidden>
+<h2 class="vtitle">Matriz de detección</h2>
+<p class="vlede">Resultado real del agente sobre el banco de <span id="mxN"></span> instancias (semilla 2026). Cada número es cuántas instancias rechaza ese validador para ese algoritmo; cero significa que lo acepta siempre.</p>
+<table class="mx" id="mx"></table>
+<div class="mxnote"><div><b>Verdadero positivo</b>Un mutante con error que algún validador rechaza. Los ocho lo son.</div><div><b>Falso negativo</b>Un mutante con error que nadie rechaza. M7 lo era hasta V5; ahora no queda ninguno contra nuestros mutantes.</div><div><b>Equivalente aceptado</b>M9 cambia el desempate pero sigue siendo Edmonds-Karp: no debe rechazarse, y no se rechaza.</div><div><b>Límite</b>Ocho de ocho es contra mutantes que escribimos nosotros; no prueba que el algoritmo esté libre de errores.</div></div>
+</div>
+<div class="view" id="vAgente" hidden>
+<h2 class="vtitle">El agente</h2>
+<p class="vlede">Ciclo proponer, ejecutar, verificar y corregir. Sin modelo de lenguaje dentro del bucle: las hipótesis las fija el equipo y el juicio final es humano. Lo de abajo es el registro real de la corrida con semilla 2026.</p>
+<div class="pipe"><div><b>Generador</b>Propone 10 hipótesis y refina las rechazadas.</div><div><b>Ejecutor</b>Subproceso aislado, directorio temporal y tiempo máximo.</div><div><b>Evaluador</b>Cinco validadores deterministas, V1 a V5.</div><div><b>Registro</b>Cada paso en JSONL, con marca de tiempo.</div><div><b>Juicio humano</b>Qué es un hallazgo y qué se concluye.</div></div>
+<div id="hyps"></div>
+</div>
+<div class="view" id="vLogistica" hidden>
+<h2 class="vtitle">Ejemplo: prueba con una red de distribución</h2>
+<p class="vlede">Red inventada para ilustrar, no son datos de una empresa real. Una distribuidora mueve toneladas por día desde su planta hasta sus clientes y usa un programa de flujo máximo para saber cuánto puede prometer. Aquí el agente audita ese programa antes de que la empresa use su cifra.</p>
+<div class="lgrid"><div class="stage lstage"><svg id="lg" viewBox="0 0 900 370" role="img" aria-label="Red de distribución: planta, dos centros, dos hubs y clientes"></svg></div>
+<div class="lside"><div class="head" id="lhead"></div><div class="lsteps"><button type="button" class="go" id="lb1">1. Ejecutar el programa de la empresa</button><button type="button" id="lb2" disabled>2. Auditar con el agente</button><button type="button" id="lb3" disabled>3. Corregir y auditar de nuevo</button><button type="button" class="alt" id="lbr">Reiniciar</button></div><ul id="llog" class="llog"></ul></div></div>
+<div class="lcaps"><div class="lch"><b>Capacidad de cada ruta, en toneladas por día</b><span>Cámbiala, con 0 la ruta queda cerrada, y repite los pasos.</span><button type="button" id="lrest">Restaurar valores</button></div><div class="lcg" id="lcg"></div></div>
+<div class="vals" id="lvals"></div>
+<div class="lcon" id="lcon"></div>
+</div>
+<div class="view" id="vTerminal" hidden>
+<h2 class="vtitle">Terminal del prototipo</h2>
+<p class="vlede">Reproducción de la salida real que imprime cada comando del repositorio (v1.0-final), grabada al ejecutarlos con la semilla 2026. Esta página no ejecuta Python: para correrlos en vivo, abre una terminal en la carpeta del repositorio y escribe el mismo comando.</p>
+<div class="tgrid"><div class="tlist" id="tlist"></div>
+<div class="twin"><div class="tbar"><i></i><i></i><i></i><span>Terminal · auditoria_flujo</span></div><pre class="tscr" id="tscr" tabindex="0" aria-live="polite"></pre>
+<div class="ttools"><button type="button" id="tNext" class="go">Siguiente comando</button><button type="button" id="tSkip">Mostrar todo</button><button type="button" id="tClr">Limpiar</button><span id="tHint">Enter ejecuta el siguiente comando</span></div></div></div>
 </div>
 <script>
 const PRE=[
@@ -90,15 +241,17 @@ m1:{n:"M1 · sin aristas inversas",d:"Error sembrado: la búsqueda ignora las ar
 m2:{n:"M2 · cuello de botella máximo",d:"Error sembrado: usa el máximo en lugar del mínimo para el cuello de botella, y envía más flujo del que cabe.",bott:"max"},
 m3:{n:"M3 · cuello sin última arista",d:"Error sembrado (sutil): al calcular el cuello de botella olvida la última arista del camino.",bott:"nolast"},
 m6:{n:"M6 · adyacencia truncada",d:"Error sembrado (sutil): al explorar cada vértice se salta su última arista.",trunc:true},
-m7:{n:"M7 · DFS en vez de BFS",d:"Cambia la búsqueda en anchura por profundidad (Ford-Fulkerson). Sigue siendo correcto: es el mutante que sobrevive a los validadores.",dfs:true},
-m8:{n:"M8 · valor = último aumento",d:"Error sembrado: declara como valor del flujo solo el último aumento y no la suma.",last:true}};
+m7:{n:"M7 · DFS en vez de BFS",d:"Cambia la búsqueda en anchura por profundidad (Ford-Fulkerson). El flujo sigue siendo correcto: solo V5, que revisa que cada camino sea el más corto, lo rechaza.",dfs:true},
+m8:{n:"M8 · valor = último aumento",d:"Error sembrado: declara como valor del flujo solo el último aumento y no la suma.",last:true},
+m9:{n:"M9 · BFS con otro desempate",d:"Recorre las aristas en orden inverso: elige otros caminos igual de cortos. Sigue siendo Edmonds-Karp, así que ningún validador debe rechazarlo.",rev:true,equiv:true}};
+const DATA={"inst": 72, "filas": {"control (correcto)": {"nombre": "algoritmo correcto", "m": {"V1_flujo": 0, "V2_corte": 0, "V3_cota": 0, "V4_networkx": 0, "V5_camino_corto": 0}, "sutil": false, "eq": false}, "M1": {"nombre": "sin aristas inversas", "m": {"V1_flujo": 0, "V2_corte": 1, "V3_cota": 0, "V4_networkx": 1, "V5_camino_corto": 1}, "sutil": false, "eq": false}, "M2": {"nombre": "cuello de botella máximo", "m": {"V1_flujo": 24, "V2_corte": 13, "V3_cota": 0, "V4_networkx": 22, "V5_camino_corto": 24}, "sutil": false, "eq": false}, "M3": {"nombre": "cuello sin última arista", "m": {"V1_flujo": 17, "V2_corte": 4, "V3_cota": 0, "V4_networkx": 16, "V5_camino_corto": 17}, "sutil": true, "eq": false}, "M4": {"nombre": "corte con capacidades originales", "m": {"V1_flujo": 0, "V2_corte": 45, "V3_cota": 0, "V4_networkx": 0, "V5_camino_corto": 0}, "sutil": false, "eq": false}, "M5": {"nombre": "no actualiza la inversa", "m": {"V1_flujo": 45, "V2_corte": 45, "V3_cota": 0, "V4_networkx": 1, "V5_camino_corto": 45}, "sutil": false, "eq": false}, "M6": {"nombre": "adyacencia truncada", "m": {"V1_flujo": 0, "V2_corte": 26, "V3_cota": 0, "V4_networkx": 26, "V5_camino_corto": 27}, "sutil": true, "eq": false}, "M7": {"nombre": "DFS en vez de BFS", "m": {"V1_flujo": 0, "V2_corte": 0, "V3_cota": 0, "V4_networkx": 0, "V5_camino_corto": 18}, "sutil": false, "eq": false}, "M8": {"nombre": "valor = último aumento", "m": {"V1_flujo": 28, "V2_corte": 28, "V3_cota": 0, "V4_networkx": 28, "V5_camino_corto": 0}, "sutil": false, "eq": false}, "M9": {"nombre": "BFS con adyacencia inversa", "m": {"V1_flujo": 0, "V2_corte": 0, "V3_cota": 0, "V4_networkx": 0, "V5_camino_corto": 0}, "sutil": false, "eq": true}}, "hip": [{"iteracion": 1, "id": "H1", "enunciado": "El flujo de Edmonds-Karp respeta capacidades y conservación.", "estado": "aceptada", "contraejemplo": null, "detalle": null, "origen": null, "refina": null}, {"iteracion": 1, "id": "H2", "enunciado": "Existe un corte s-t con capacidad igual al valor del flujo (certificado de optimalidad).", "estado": "aceptada", "contraejemplo": null, "detalle": null, "origen": null, "refina": null}, {"iteracion": 1, "id": "H3", "enunciado": "El valor coincide con el de NetworkX en todo el banco.", "estado": "aceptada", "contraejemplo": null, "detalle": null, "origen": null, "refina": null}, {"iteracion": 1, "id": "H4", "enunciado": "Edmonds-Karp y Ford-Fulkerson devuelven el mismo valor.", "estado": "aceptada", "contraejemplo": null, "detalle": null, "origen": null, "refina": null}, {"iteracion": 1, "id": "H5", "enunciado": "El valor no depende del orden en que se insertan las aristas.", "estado": "aceptada", "contraejemplo": null, "detalle": null, "origen": null, "refina": null}, {"iteracion": 1, "id": "H6", "enunciado": "El corte mínimo es único.", "estado": "rechazada", "contraejemplo": "sin_aristas", "detalle": "dos cortes mínimos distintos: S1=[0], S2=[0, 1]", "origen": null, "refina": "H6b"}, {"iteracion": 1, "id": "H7", "enunciado": "Edmonds-Karp nunca usa más caminos de aumento que Ford-Fulkerson.", "estado": "rechazada", "contraejemplo": "aleatoria_05", "detalle": "EK usó 5 aumentos y FF 4", "origen": null, "refina": "H7b"}, {"iteracion": 1, "id": "H10", "enunciado": "Cada camino de aumento de Edmonds-Karp es un camino más corto de la red residual en su momento.", "estado": "aceptada", "contraejemplo": null, "detalle": null, "origen": null, "refina": null}, {"iteracion": 1, "id": "H8", "enunciado": "Edmonds-Karp corre en tiempo O(V E^2) en cualquier equipo.", "estado": "sin evidencia", "contraejemplo": null, "detalle": "no hay validador para este enunciado", "origen": null, "refina": null}, {"iteracion": 1, "id": "H9", "enunciado": "En la red clásica de 4 vértices con capacidad c, Ford-Fulkerson con DFS usa del orden de 2c aumentos.", "estado": "rechazada", "contraejemplo": "c=10", "detalle": "Ford-Fulkerson con DFS usó 4 aumentos (la afirmación esperaba del orden de 20)", "origen": "afirmación del asistente de IA (Claude) al escribir el banco de instancias", "refina": null}, {"iteracion": 2, "id": "H6b", "enunciado": "El valor de todo corte mínimo es único (aunque el corte no lo sea): los dos cortes extremos tienen la misma capacidad que el flujo.", "estado": "aceptada", "contraejemplo": null, "detalle": null, "origen": null, "refina": null}, {"iteracion": 2, "id": "H7b", "enunciado": "Edmonds-Karp usa a lo sumo n*m caminos de aumento.", "estado": "aceptada", "contraejemplo": null, "detalle": null, "origen": null, "refina": null}]};
 let S;let preIdx=0,algKey="ek";
 function init(){
  const p=PRE[preIdx],A=ALG[algKey];
  const E=p.E.map(([u,v,c])=>({u,v,cap:c,flow:0}));
  const adj=Array.from({length:p.n},()=>[]);
  E.forEach((e,i)=>{adj[e.u].push(2*i);adj[e.v].push(2*i+1)});
- S={p,A,E,adj,total:0,last:0,aug:0,done:false,path:[],log:[],stopped:false};
+ S={p,A,E,adj,total:0,last:0,aug:0,done:false,path:[],log:[],stopped:false,chk:[]};
  draw();panel();
 }
 const res=a=>{const e=S.E[a>>1];return a&1?e.flow:e.cap-e.flow};
@@ -106,10 +259,15 @@ const head=a=>{const e=S.E[a>>1];return a&1?e.u:e.v};
 const tail=a=>{const e=S.E[a>>1];return a&1?e.v:e.u};
 function findPath(){
  const {n,s,t}=S.p,A=S.A,par=Array(n).fill(-1),seen=Array(n).fill(false);seen[s]=true;
- const nb=u=>{let l=S.adj[u];if(A.trunc)l=l.slice(0,-1);return l.filter(a=>!(A.fwd&&(a&1))&&res(a)>0)};
+ const nb=u=>{let l=S.adj[u];if(A.trunc)l=l.slice(0,-1);if(A.rev)l=l.slice().reverse();return l.filter(a=>!(A.fwd&&(a&1))&&res(a)>0)};
  if(A.dfs){const go=u=>{if(u===t)return true;for(const a of nb(u)){const v=head(a);if(!seen[v]){seen[v]=true;par[v]=a;if(go(v))return true}}return false};if(!go(s))return null}
  else{const q=[s];while(q.length&&!seen[t]){const u=q.shift();for(const a of nb(u)){const v=head(a);if(!seen[v]){seen[v]=true;par[v]=a;q.push(v)}}}if(!seen[t])return null}
  const path=[];let v=t;while(v!==s){const a=par[v];path.unshift(a);v=tail(a)}return path;
+}
+function spDist(){
+ const {n,s,t}=S.p,d=Array(n).fill(-1);d[s]=0;const q=[s];
+ while(q.length){const u=q.shift();for(const a of S.adj[u]){const v=head(a);if(res(a)>0&&d[v]<0){d[v]=d[u]+1;q.push(v)}}}
+ return d[t];
 }
 function stepOnce(){
  if(S.done)return;
@@ -117,10 +275,11 @@ function stepOnce(){
  const path=findPath();
  if(!path){S.done=true;S.path=[];finish();return}
  const r=path.map(res),A=S.A;
+ S.chk.push({k:S.aug+1,len:path.length,dist:spDist(),bn:Math.min(...r)});
  let b=A.bott==="max"?Math.max(...r):A.bott==="nolast"&&r.length>1?Math.min(...r.slice(0,-1)):Math.min(...r);
  path.forEach(a=>{S.E[a>>1].flow+=(a&1?-b:b)});
  S.total+=b;S.last=b;S.aug++;S.path=path;
- S.log.push([[S.p.s,...path.map(head)].join("→"),b]);
+ S.log.push([[S.p.s,...path.map(head)].join("→"),b]);S.chk[S.chk.length-1].b=b;
  draw();panel();
 }
 function runAll(){let g=0;while(!S.done&&g++<500)stepOnce();}
@@ -162,6 +321,13 @@ function finish(){
  // V4
  const ref=dinic(S.p);
  V.push({id:"V4",q:"¿Coincide con una referencia independiente?",ok:ref===declared,msg:ref===declared?`valor ${declared} = referencia ${ref} (Dinic)`:`valor ${declared} distinto de la referencia independiente ${ref}`});
+ // V5
+ let m5=null;
+ for(const c of S.chk){
+  if(c.len!==c.dist){m5=`aumento ${c.k}: camino de ${c.len} aristas y la distancia residual era ${c.dist}`;break}
+  if(c.b!==c.bn){m5=`aumento ${c.k}: se empujó ${c.b} y el cuello de botella era ${c.bn}`;break}
+ }
+ V.push({id:"V5",q:"¿Cada camino fue el más corto?",ok:!m5,msg:m5||`${S.chk.length} aumentos, todos por un camino más corto y con el cuello de botella correcto`});
  S.V=V;S.declared=declared;S.ref=ref;
  draw();panel();
 }
@@ -210,23 +376,31 @@ function mark(ok,idle){
  return ok?`<svg viewBox="0 0 38 38"><circle cx="19" cy="19" r="18" fill="#2B8A5E"/><path d="M11 19.5l5.5 5.5L27 13" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`
  :`<svg viewBox="0 0 38 38"><circle cx="19" cy="19" r="18" fill="#D6336C"/><path d="M12.5 12.5l13 13M25.5 12.5l-13 13" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg>`;
 }
-const VQ=[["V1","Capacidades y conservación","¿Respeta capacidades y conserva el flujo?"],["V2","Corte de igual capacidad","¿Existe un corte de igual capacidad?"],["V3","Número de pasos","¿Hizo un número razonable de pasos?"],["V4","Referencia independiente","¿Coincide con una referencia independiente?"]];
+const VQ=[["V1","Capacidades y conservación","¿Respeta capacidades y conserva el flujo?"],["V2","Corte de igual capacidad","¿Existe un corte de igual capacidad?"],["V3","Número de pasos","¿Hizo un número razonable de pasos?"],["V4","Referencia independiente","¿Coincide con una referencia independiente?"],["V5","Camino más corto","¿Cada camino fue el más corto?"]];
 function panel(){
  const A=S.A,p=S.p;
  $("desc").textContent=A.d;
  $("cap").textContent=S.done?"":p.tip;
  const L=S.log.slice(-40);
- $("log").innerHTML=S.log.length?(S.log.length>40?"<li>…</li>":"")+L.map(x=>`<li><span>${x[0]}</span><em>cuello ${x[1]}</em></li>`).join(""):"";
+ const off=S.log.length-L.length;
+ $("log").innerHTML=S.log.length?(S.log.length>40?"<li>…</li>":"")+L.map((x,j)=>{const c=S.chk[off+j]||{len:0,dist:0},ok=c.len===c.dist;return `<li><span>${x[0]}</span><em>cuello ${x[1]}</em><span class="sp ${ok?"ok":"no"}">${c.len} aristas${ok?", el camino más corto":`, pero el más corto era de ${c.dist}`}</span></li>`}).join(""):"";
  $("logEmpty").style.display=S.log.length?"none":"block";
  $("log").scrollTop=1e9;
  $("step").disabled=S.done;$("all").disabled=S.done;
+ const cc=$("cert");
+ if(S.done&&S.cutS&&S.V&&S.V[1].ok&&!S.V[0].ok){const caps=S.cutE.map(i=>S.E[i].cap);
+  cc.className="cert badc";cc.innerHTML=`<b class="eq">${caps.join(" + ")||"0"} = ${S.cutC}, pero no certifica</b>El corte coincide con el valor declarado, pero V1 muestra que ese flujo viola capacidades. Un certificado solo vale para un flujo factible: por eso el agente combina los validadores y no confía en uno solo.`}
+ else if(S.done&&S.cutS&&S.V&&S.V[1].ok){const caps=S.cutE.map(i=>S.E[i].cap),sset=[...S.cutS.keys()].filter(v=>S.cutS[v]).join(", ");
+  cc.className="cert okc";cc.innerHTML=`<b class="eq">${caps.length?caps.join(" + "):"0"} = ${S.cutC} = flujo ${S.declared}</b>Corte S = {${sset}}. Sus aristas de salida están saturadas (guiones rosados en el dibujo). Cualquier flujo vale a lo sumo lo que cualquier corte: la igualdad prueba que el flujo es máximo y el corte mínimo.`}
+ else if(S.done){cc.className="cert";cc.innerHTML=`<b class="eq">Sin certificado</b>${S.cutS?"El corte no tiene la capacidad del flujo declarado.":"Queda un camino de aumento: el flujo no es máximo."}`}
+ else{cc.className="cert";cc.innerHTML=`<p style="margin:0">Aparece al terminar: el corte cuya capacidad es igual al flujo.</p>`}
  const H=$("head");let cls="",t1="",t2="";
- if(!S.done){t1="Esperando al algoritmo";t2="Avanza camino por camino o ejecuta todo; al terminar, cuatro validadores revisan el resultado."}
+ if(!S.done){t1="Esperando al algoritmo";t2="Avanza camino por camino o ejecuta todo; al terminar, cinco validadores revisan el resultado."}
  else{
   const bad=S.V.filter(x=>!x.ok).map(x=>x.id);
   if(bad.length){cls="bad";t1="Rechazado";t2=`Lo rechazan ${bad.join(" y ")}. Valor declarado ${S.declared}, referencia ${S.ref}.`}
   else if(algKey==="ek"){cls="good";t1="Aceptado";t2=`El flujo ${S.declared} viene con un corte de la misma capacidad.`}
-  else if(algKey==="m7"){cls="warn";t1="Nadie lo rechaza";t2="M7 sobrevive: devuelve flujos correctos con otra búsqueda. Es el falso negativo que documentamos."}
+  else if(algKey==="m9"){cls="good";t1="Aceptado, como debe ser";t2="M9 cambia el desempate pero sigue siendo Edmonds-Karp: que ningún validador lo rechace comprueba que V5 no exige un orden concreto."}
   else{cls="warn";t1="Pasa en esta red";t2="El error de este mutante no se manifiesta aquí. Prueba otra red."}
  }
  H.className="head "+cls;H.innerHTML=`<div class="disp">${t1}</div><p>${t2}</p>`;
@@ -237,10 +411,181 @@ function build(){
  $("tabs").innerHTML=PRE.map((p,i)=>`<button type="button" aria-pressed="${i===preIdx}" data-i="${i}">${p.tab}</button>`).join("");
  $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{preIdx=+b.dataset.i;build();init()});
  const grp=(title,keys)=>`<div class="grp">${title}</div>`+keys.map(k=>`<div class="opt"><input type="radio" name="alg" id="a_${k}" value="${k}" ${k===algKey?"checked":""}><label for="a_${k}"><span class="dot"></span>${ALG[k].n}</label></div>`).join("");
- $("algs").innerHTML=grp("Correcto",["ek"])+grp("Con un error sembrado",["m1","m2","m3","m6","m7","m8"]);
+ $("algs").innerHTML=grp("Correcto",["ek"])+grp("Con un error sembrado",["m1","m2","m3","m6","m7","m8"])+grp("Variante equivalente (no debe rechazarse)",["m9"]);
  $("algs").querySelectorAll("input").forEach(i=>i.onchange=()=>{algKey=i.value;init()});
 }
 $("rst").onclick=init;$("step").onclick=stepOnce;$("all").onclick=runAll;
-build();init();
+const VN=["V1_flujo","V2_corte","V3_cota","V4_networkx","V5_camino_corto"];
+function showView(v){
+ ["visor","matriz","agente","logistica","terminal"].forEach(k=>{$("v"+k[0].toUpperCase()+k.slice(1)).hidden=k!==v});
+ $("modes").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
+ $("footv").hidden=v!=="visor";
+ if(v!=="visor")endDemo();
+}
+$("modes").querySelectorAll("button").forEach(b=>b.onclick=()=>showView(b.dataset.v));
+function buildMatrix(){
+ $("mxN").textContent=DATA.inst;
+ const mx=Math.max(1,...Object.values(DATA.filas).flatMap(f=>Object.values(f.m)));
+ const order=["M1","M2","M3","M4","M5","M6","M7","M8","M9","control (correcto)"];
+ let h=`<tr><th>Algoritmo</th><th class="c">V1 flujo</th><th class="c">V2 corte</th><th class="c">V3 cota</th><th class="c">V4 referencia</th><th class="c">V5 camino corto</th><th>Resultado</th></tr>`;
+ order.forEach(k=>{const f=DATA.filas[k];if(!f)return;
+  const tot=Object.values(f.m).some(x=>x>0),ctl=k.startsWith("control");
+  const res=ctl?`<span class="chipx ok">Sin falsos positivos</span>`:f.eq?`<span class="chipx eq">Equivalente aceptado</span>`:tot?`<span class="chipx tp">Detectado${f.sutil?" (sutil)":""}</span>`:`<span class="chipx tp">Falso negativo</span>`;
+  const nm=ctl?"Algoritmo correcto":`${k} · ${f.nombre}`;
+  h+=`<tr class="${ctl?"ctl":f.eq?"eq":""}"><td>${nm}</td>`+VN.map(v=>{const x=f.m[v],a=x?Math.min(1,.18+.82*x/mx):0;
+   return `<td class="c n" style="${x?`background:rgba(20,163,199,${a.toFixed(2)});color:${a>.55?"#fff":"#10303F"}`:"color:#7E9BA2"}">${x}</td>`}).join("")+`<td>${res}</td></tr>`});
+ $("mx").innerHTML=h;
+}
+function buildAgent(){
+ const est={aceptada:["Aceptada","ok"],rechazada:["Rechazada","tp"],"sin evidencia":["Sin evidencia","eq"]};
+ let h="";
+ [1,2].forEach(it=>{
+  h+=`<h3 class="it">Iteración ${it}</h3><div class="hyps">`+DATA.hip.filter(x=>x.iteracion===it).map(x=>{const e=est[x.estado]||[x.estado,"eq"];
+   return `<div class="hy ${x.estado==="rechazada"?"rech":x.estado==="sin evidencia"?"sin":""}"><div class="id">${x.id}<span class="chipx ${e[1]}">${e[0]}</span></div><p>${x.enunciado.replace("V E^2","V·E²").replace("n*m","n·m")}</p>${x.detalle?`<small>${x.contraejemplo?`Contraejemplo ${x.contraejemplo}: `:""}${x.detalle}</small>`:""}${x.refina?`<small>Se refina en ${x.refina}.</small>`:""}${x.origen?`<span class="ia">Afirmación del asistente de IA, refutada al ejecutarla</span>`:""}</div>`}).join("")+`</div>`});
+ $("hyps").innerHTML=h;
+}
+
+// ---- logística
+(function(){
+const NM=["Planta","CD Norte","CD Sur","Hub Este","Hub Oeste","Clientes"],POS=[[90,200],[330,80],[330,320],[600,80],[600,320],[820,200]];
+const P={n:6,s:0,t:5,E:[[0,1,40],[0,2,30],[1,3,25],[1,4,15],[2,3,10],[2,4,25],[3,5,30],[4,5,12]]};
+let st=0,R=null,cur=null,V=null,ref=0;
+function ek(bug){const E=P.E.map(([u,v,c])=>({u,v,cap:c,flow:0})),adj=Array.from({length:P.n},()=>[]);
+ E.forEach((e,i)=>{adj[e.u].push(2*i);adj[e.v].push(2*i+1)});
+ const rs=a=>{const e=E[a>>1];return a&1?e.flow:e.cap-e.flow},hd=a=>{const e=E[a>>1];return a&1?e.u:e.v},tl=a=>{const e=E[a>>1];return a&1?e.v:e.u};
+ let tot=0;const log=[],chk=[];
+ for(let g=0;g<200;g++){const par=Array(P.n).fill(-1),seen=Array(P.n).fill(false);seen[P.s]=true;const q=[P.s];
+  while(q.length&&!seen[P.t]){const u=q.shift();for(const a of adj[u]){const v=hd(a);if(!seen[v]&&rs(a)>0){seen[v]=true;par[v]=a;q.push(v)}}}
+  if(!seen[P.t])break;
+  const path=[];let v=P.t;while(v!==P.s){const a=par[v];path.unshift(a);v=tl(a)}
+  const r=path.map(rs),bn=Math.min(...r),b=bug&&r.length>1?Math.min(...r.slice(0,-1)):bn;
+  const d=Array(P.n).fill(-1);d[P.s]=0;const q2=[P.s];while(q2.length){const u=q2.shift();for(const a of adj[u]){const w=hd(a);if(rs(a)>0&&d[w]<0){d[w]=d[u]+1;q2.push(w)}}}
+  chk.push({k:g+1,len:path.length,dist:d[P.t],b,bn});
+  path.forEach(a=>{E[a>>1].flow+=(a&1?-b:b)});tot+=b;log.push([[P.s,...path.map(hd)].map(i=>NM[i]).join(" → "),b]);}
+ const rs2=a=>{const e=E[a>>1];return a&1?e.flow:e.cap-e.flow};
+ const seen=Array(P.n).fill(false);seen[P.s]=true;const q=[P.s];while(q.length){const u=q.shift();for(const a of adj[u]){const w=(a&1?E[a>>1].u:E[a>>1].v);if(rs2(a)>0&&!seen[w]){seen[w]=true;q.push(w)}}}
+ return {E,tot,log,chk,seen};}
+function audit(r){const out=[];let m1=null;
+ for(const e of r.E){if(e.flow>e.cap){m1=`capacidad violada en ${NM[e.u]} → ${NM[e.v]}: flujo ${e.flow}, capacidad ${e.cap}`;break}}
+ const net=Array(P.n).fill(0);r.E.forEach(e=>{net[e.u]+=e.flow;net[e.v]-=e.flow});
+ if(!m1)for(let v=1;v<5;v++)if(net[v]!==0){m1=`conservación violada en ${NM[v]}`;break}
+ out.push({id:"V1",q:"¿Respeta capacidades y conserva el flujo?",ok:!m1,msg:m1||"capacidades y conservación correctas"});
+ let c=0,cutE=[];r.E.forEach((e,i)=>{if(r.seen[e.u]&&!r.seen[e.v]){c+=e.cap;cutE.push(i)}});
+ const m2=r.seen[P.t]?"queda un camino de aumento":c!==r.tot?`el corte tiene capacidad ${c}, distinta del valor declarado ${r.tot}`:null;
+ out.push({id:"V2",q:"¿Existe un corte de igual capacidad?",ok:!m2,msg:m2||`corte de capacidad ${c} = valor ${r.tot}`});
+ const bound=P.n*P.E.length;out.push({id:"V3",q:"¿Hizo un número razonable de pasos?",ok:r.chk.length<=bound,msg:`${r.chk.length} aumentos, cota n·m = ${bound}`});
+ ref=dinic(P);out.push({id:"V4",q:"¿Coincide con una referencia independiente?",ok:ref===r.tot,msg:ref===r.tot?`valor ${r.tot} = referencia ${ref}`:`valor ${r.tot} distinto de la referencia independiente ${ref}`});
+ let m5=null;for(const k of r.chk){if(k.len!==k.dist){m5=`aumento ${k.k}: camino de ${k.len} aristas y la distancia residual era ${k.dist}`;break}if(k.b!==k.bn){m5=`aumento ${k.k}: se empujó ${k.b} y el cuello de botella era ${k.bn}`;break}}
+ out.push({id:"V5",q:"¿Cada camino fue el más corto?",ok:!m5,msg:m5||`${r.chk.length} aumentos, todos correctos`});
+ return {out,cutE,cutC:c};}
+function draw(){const g=document.getElementById("lg");let pipes="",labels="",nodes="";
+ const E=cur?cur.E:P.E.map(([u,v,c])=>({u,v,cap:c,flow:0}));const cut=new Set(st===3&&V?V.cutE:[]);
+ E.forEach((e,i)=>{const [x1,y1]=POS[e.u],[x2,y2]=POS[e.v],w=8+22*Math.sqrt(Math.min(e.cap,60)/40),viol=e.flow>e.cap,f=e.cap>0?Math.max(0,Math.min(1,e.flow/e.cap)):0,ic=cut.has(i);
+  const rim=viol||ic?"#D6336C":"#7E9BA2";
+  pipes+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${rim}" stroke-width="${w+6}" ${ic?'stroke-dasharray="16 7"':""}/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#F6FAF9" stroke-width="${w}"/>`;
+  if(viol)pipes+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#D6336C" stroke-opacity=".85" stroke-width="${w-2}"/>`;
+  else if(f>0)pipes+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" pathLength="1" stroke="#14A3C7" stroke-width="${Math.max(4,w-6)}" stroke-dasharray="${f} 1.01"/>`;
+  const mx=x1+(x2-x1)*.58,my=y1+(y2-y1)*.58,tx=cur?`${e.flow}/${e.cap}`:`${e.cap}`,tw=tx.length*10+20,bad=viol||ic;
+  labels+=`<rect x="${mx-tw/2}" y="${my-14}" width="${tw}" height="28" rx="14" fill="${bad?"#D6336C":"#E8EFEE"}" stroke="${bad?"#D6336C":"#10303F"}" stroke-width="1.5"/><text x="${mx}" y="${my+5.5}" text-anchor="middle" font-size="15.5" font-weight="700" fill="${bad?"#fff":"#10303F"}">${tx}</text>`});
+ POS.forEach(([x,y],v)=>{const e=v===0||v===5;nodes+=`<circle cx="${x}" cy="${y}" r="28" fill="${e?"#10303F":"#F6FAF9"}" stroke="#10303F" stroke-width="4"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13.5" font-weight="700" fill="${e?"#fff":"#10303F"}">${v===0?"P":v===5?"C":v}</text><text x="${x}" y="${y+50}" text-anchor="middle" font-size="15" font-weight="600" fill="#52707A">${NM[v]}</text>`});
+ g.innerHTML=`<defs><pattern id="gr2" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#D4DFDE" stroke-width="1"/></pattern></defs><rect width="900" height="370" fill="url(#gr2)"/>`+pipes+nodes+labels;}
+function ui(){const $=id=>document.getElementById(id);draw();
+ $("lb1").disabled=st!==0;$("lb2").disabled=st!==1&&st!==3?true:st===3;$("lb2").disabled=st!==1;$("lb3").disabled=st!==2;
+ $("lb1").className=st===0?"go":"";$("lb2").className=st===1?"go":"";$("lb3").className=st===2?"go":"";
+ let cls="",t1="Red de distribución",t2="Las cifras son toneladas por día que admite cada tramo. Pulsa el paso 1.";
+ const logs=cur?cur.log:[];
+ $("llog").innerHTML=logs.map(x=>`<li><span>${x[0]}</span><em>${x[1]} t</em></li>`).join("");
+ const fail=V?V.out.filter(x=>!x.ok).map(x=>x.id):[];
+ if(st===1){t1=`El programa promete ${cur.tot} t/día`;t2="Es lo que la empresa le diría a sus clientes. Todavía nadie lo ha verificado."}
+ if(st===2){if(fail.length){cls="bad";t1="Rechazado por el agente";t2=`El programa dice ${cur.tot} t/día, pero la referencia independiente da ${ref}. Lo rechazan ${fail.join(", ")}.`}else{cls="warn";t1="Pasa en esta red";t2=`Con estas capacidades el error no se manifiesta: el programa da ${cur.tot} t/día, igual que la referencia. Cambia alguna ruta y repite.`}}
+ if(st===3){cls="good";t1=`Aceptado: ${cur.tot} t/día`;t2="El valor viene con un corte de la misma capacidad."}
+ $("lhead").className="head "+cls;$("lhead").innerHTML=`<div class="disp">${t1}</div><p>${t2}</p>`;
+ $("lvals").innerHTML=V&&st>=2?VQ.map((q,i)=>{const r=V.out[i];return `<div class="v ${r.ok?"":"no"}">${mark(r.ok,false)}<h3>${q[0]} · ${q[2]}</h3><p>${r.msg}</p></div>`}).join(""):"";
+ let con="";
+ if(st===0)con="<p>Qué se prueba: el mismo programa de la empresa, con un error sutil de los que sembramos (M3: al calcular cuánto cabe en un camino olvida la última arista), contra el programa correcto. Nada falla ni avisa: solo devuelve una cifra. Puedes cambiar la capacidad de cualquier ruta y ver cómo reacciona.</p>";
+ if(st===1)con="<p>La cifra parece razonable y el programa terminó sin errores. Sin una auditoría, la empresa la usaría tal cual.</p>";
+ if(st===2){if(fail.length){const d=cur.tot-ref;con=`<p><b>Qué habría pasado sin auditoría:</b> la empresa promete ${cur.tot} t/día cuando la red solo admite ${ref}, es decir ${d>0?d+" t/día que no puede cumplir":"una cifra distinta de la real"}.</p><p>Los validadores que fallaron son ${fail.join(", ")}: comparan el resultado con las capacidades, con un corte y con un cálculo independiente, sin fiarse del programa.</p>`}else con="<p>El error de este programa solo aparece cuando el último tramo de un camino es el más estrecho. Con estas capacidades no ocurre, y el agente lo dice en lugar de inventar un fallo.</p>"}
+ if(st===3){if(V.cutE.length){const caps=V.cutE.map(i=>P.E[i][2]);con=`<p><b>Qué se gana:</b> la empresa promete ${cur.tot} t/día, una cifra que sí puede cumplir, y el certificado dice dónde está el límite: ${V.cutE.map(i=>NM[P.E[i][0]]+" → "+NM[P.E[i][1]]).join(", ")} (${caps.join(" + ")} = ${V.cutC}, guiones rosados en el dibujo).</p><p>Para mover más carga habría que ampliar esas rutas y no las demás. Prueba a subir una de ellas y repite los pasos: el límite se mueve. Es una red inventada; con datos reales habría que cargar su red y repetir la prueba.</p>`}else con="<p>Con estas capacidades no hay ruta de la planta a los clientes, así que el flujo es 0 y el corte está vacío.</p>"}
+ const c=$("lcon");c.className="lcon "+(st===2?"bad":st===3?"good":"");c.innerHTML=con;}
+const BASE=P.E.map(e=>e[2]);
+function buildCaps(){document.getElementById("lcg").innerHTML=P.E.map((e,i)=>`<label>${NM[e[0]]} → ${NM[e[1]]}<input type="number" min="0" max="60" step="1" value="${e[2]}" data-i="${i}" aria-label="Capacidad ${NM[e[0]]} a ${NM[e[1]]}"></label>`).join("");
+ document.querySelectorAll("#lcg input").forEach(inp=>inp.onchange=()=>{let v=Math.round(Number(inp.value));if(!(v>=0))v=0;if(v>60)v=60;inp.value=v;P.E[+inp.dataset.i][2]=v;reset()})}
+function reset(){st=0;cur=null;V=null;ui()}
+document.getElementById("lrest").onclick=()=>{BASE.forEach((c,i)=>P.E[i][2]=c);buildCaps();reset()};
+buildCaps();
+document.getElementById("lb1").onclick=()=>{cur=ek(true);st=1;ui()};
+document.getElementById("lb2").onclick=()=>{V=audit(cur);st=2;ui()};
+document.getElementById("lb3").onclick=()=>{cur=ek(false);V=audit(cur);st=3;ui()};
+document.getElementById("lbr").onclick=reset;
+window.lgReset=reset;reset();
+})();
+// ---- demo guiada
+const SCENES=[
+ {pre:3,alg:"ek",k:"Escena 1 de 4",t:"El algoritmo correcto",d:"Edmonds-Karp en la red de libro: el flujo llega a 23 y los cinco validadores quedan en verde. El corte tiene la misma capacidad que el flujo: ese es el certificado."},
+ {pre:3,alg:"m3",k:"Escena 2 de 4",t:"M3: un error sutil",d:"El cuello de botella olvida la última arista. Lo rechazan V1, V4 y V5 porque el flujo declarado ya no es el verdadero."},
+ {pre:3,alg:"m7",k:"Escena 3 de 4",t:"M7: correcto en la salida, incorrecto en el método",d:"DFS en vez de BFS devuelve un flujo válido y máximo, así que V1 a V4 quedan en verde. Solo V5 lo rechaza: el primer camino tenía más aristas que la distancia residual."},
+ {pre:3,alg:"m9",k:"Escena 4 de 4",t:"M9: una variante que no debe rechazarse",d:"Cambia el desempate entre caminos igual de cortos, pero sigue siendo Edmonds-Karp. Que nadie lo rechace comprueba que V5 no exige un orden concreto."}];
+let demoI=-1;
+function playScene(i){
+ demoI=Math.max(0,Math.min(SCENES.length-1,i));const sc=SCENES[demoI];
+ preIdx=sc.pre;algKey=sc.alg;build();init();runAll();
+ $("scene").className="scene on";
+ $("scene").innerHTML=`<div><div class="k">${sc.k}</div><div class="t">${sc.t}</div><p class="d">${sc.d}</p></div><div class="nav"><div class="dots">${SCENES.map((_,j)=>`<i class="${j===demoI?"on":""}"></i>`).join("")}</div><button type="button" id="sPrev" ${demoI===0?"disabled":""}>Anterior</button><button type="button" class="go" id="sNext">${demoI===SCENES.length-1?"Pasar a la terminal":"Siguiente escena"}</button></div>`;
+ $("sPrev").onclick=()=>playScene(demoI-1);$("sNext").onclick=()=>{if(demoI===SCENES.length-1){goTerminal()}else playScene(demoI+1)};
+ $("demoBtn").setAttribute("aria-pressed","true");$("demoBtn").textContent="Salir de la demo";
+}
+function endDemo(){if(demoI<0)return;demoI=-1;$("scene").className="scene";$("scene").innerHTML="";$("demoBtn").setAttribute("aria-pressed","false");$("demoBtn").textContent="Demo guiada"}
+$("demoBtn").onclick=()=>{if(demoI<0){showView("visor");playScene(0)}else endDemo()};
+document.addEventListener("keydown",e=>{
+ if(demoI>=0){
+  if(e.key==="ArrowRight"){e.preventDefault();if(demoI===SCENES.length-1)goTerminal();else playScene(demoI+1)}
+  else if(e.key==="ArrowLeft"){e.preventDefault();playScene(demoI-1)}
+  return}
+ if(e.target.closest&&e.target.closest("input,button"))return;
+ if(!$("vTerminal").hidden){if(e.key==="Enter"){e.preventDefault();tNextCmd()}}
+ else if(!$("vVisor").hidden){if(e.key===" "){e.preventDefault();stepOnce()}if(e.key==="Enter")runAll();if(e.key==="r")init()}
+});
+
+const TERM=[{"id": "m7", "cmd": "python experiments/demo_mutante.py M7 clrs", "t": "M7 con el código real", "d": "El correcto lo aceptan los cinco validadores; M7 lo rechaza solo V5.", "out": "Instancia: clrs  (6 vértices, 10 aristas)\n\n== Edmonds-Karp correcto\n   V1_flujo         ACEPTA\n   V2_corte         ACEPTA\n   V3_cota          ACEPTA\n   V4_networkx      ACEPTA\n   V5_camino_corto  ACEPTA\n\n== M7: DFS en vez de BFS\n   V1_flujo         ACEPTA\n   V2_corte         ACEPTA\n   V3_cota          ACEPTA\n   V4_networkx      ACEPTA\n   V5_camino_corto  RECHAZA: aumento 1: camino de 5 aristas y la distancia residual es 3"}, {"id": "agent", "cmd": "python agent/run_agent.py", "t": "El ciclo del agente", "d": "Diez hipótesis, dos iteraciones; H9 es la afirmación del asistente de IA, refutada.", "out": "it1 H1   aceptada       El flujo de Edmonds-Karp respeta capacidades y conservación.\nit1 H2   aceptada       Existe un corte s-t con capacidad igual al valor del flujo (certificado de optimalidad).\nit1 H3   aceptada       El valor coincide con el de NetworkX en todo el banco.\nit1 H4   aceptada       Edmonds-Karp y Ford-Fulkerson devuelven el mismo valor.\nit1 H5   aceptada       El valor no depende del orden en que se insertan las aristas.\nit1 H6   rechazada      El corte mínimo es único.\nit1 H7   rechazada      Edmonds-Karp nunca usa más caminos de aumento que Ford-Fulkerson.\nit1 H10  aceptada       Cada camino de aumento de Edmonds-Karp es un camino más corto de la red residual en su momento.\nit1 H8   sin evidencia  Edmonds-Karp corre en tiempo O(V E^2) en cualquier equipo.\nit1 H9   rechazada      En la red clásica de 4 vértices con capacidad c, Ford-Fulkerson con DFS usa del orden de 2c aumentos.\nit2 H6b  aceptada       El valor de todo corte mínimo es único (aunque el corte no lo sea): los dos cortes extremos tienen la misma capacidad que el flujo.\nit2 H7b  aceptada       Edmonds-Karp usa a lo sumo n*m caminos de aumento."}, {"id": "matrix", "cmd": "python -m agent.matrix", "t": "La matriz de detección", "d": "Las 72 instancias por mutante: ocho verdaderos positivos y ningún falso positivo.", "out": "control (correcto)   {'V1_flujo': 0, 'V2_corte': 0, 'V3_cota': 0, 'V4_networkx': 0, 'V5_camino_corto': 0}  detectado=False\nM1                   {'V1_flujo': 0, 'V2_corte': 1, 'V3_cota': 0, 'V4_networkx': 1, 'V5_camino_corto': 1}  detectado=True\nM2                   {'V1_flujo': 24, 'V2_corte': 13, 'V3_cota': 0, 'V4_networkx': 22, 'V5_camino_corto': 24}  detectado=True\nM3                   {'V1_flujo': 17, 'V2_corte': 4, 'V3_cota': 0, 'V4_networkx': 16, 'V5_camino_corto': 17}  detectado=True\nM4                   {'V1_flujo': 0, 'V2_corte': 45, 'V3_cota': 0, 'V4_networkx': 0, 'V5_camino_corto': 0}  detectado=True\nM5                   {'V1_flujo': 45, 'V2_corte': 45, 'V3_cota': 0, 'V4_networkx': 1, 'V5_camino_corto': 45}  detectado=True\nM6                   {'V1_flujo': 0, 'V2_corte': 26, 'V3_cota': 0, 'V4_networkx': 26, 'V5_camino_corto': 27}  detectado=True\nM7                   {'V1_flujo': 0, 'V2_corte': 0, 'V3_cota': 0, 'V4_networkx': 0, 'V5_camino_corto': 18}  detectado=True\nM8                   {'V1_flujo': 28, 'V2_corte': 28, 'V3_cota': 0, 'V4_networkx': 28, 'V5_camino_corto': 0}  detectado=True\nM9                   {'V1_flujo': 0, 'V2_corte': 0, 'V3_cota': 0, 'V4_networkx': 0, 'V5_camino_corto': 0}  detectado=False\n{'verdaderos_positivos': ['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8'], 'falsos_negativos': [], 'equivalentes_aceptados': ['M9'], 'falso_positivo': False}"}, {"id": "m3", "cmd": "python experiments/demo_mutante.py", "t": "M3, un error sutil", "d": "Instancia pequeña: V1, V4 y V5 rechazan; V2 acepta aunque el flujo no sea válido.", "out": "Instancia: cuello_ultima_arista  (4 vértices, 4 aristas)\n\n== Edmonds-Karp correcto\n   V1_flujo         ACEPTA\n   V2_corte         ACEPTA\n   V3_cota          ACEPTA\n   V4_networkx      ACEPTA\n   V5_camino_corto  ACEPTA\n\n== M3: cuello sin última arista\n   V1_flujo         RECHAZA: capacidad violada en 2->3: flujo 9, capacidad 4\n   V2_corte         ACEPTA\n   V3_cota          ACEPTA\n   V4_networkx      RECHAZA: valor 12 distinto de la referencia independiente 7\n   V5_camino_corto  RECHAZA: aumento 2: se empujó 9 y el cuello de botella es 4"}, {"id": "tests", "cmd": "python -m pytest -q", "t": "Las pruebas", "d": "Las 63 pruebas del prototipo.", "out": "...............................................................          [100%]\n63 passed in 3.72s"}];
+const PROMPT="PS auditoria_flujo> ";
+let tIdx=-1,tTimer=null,tBusy=false,tNextI=0,tHist="";
+const ORDER=["m7","agent","matrix"];
+const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function colorize(l){return esc(l)
+ .replace(/(ACEPTA|aceptada|passed|Equivalente aceptado|detectado=True)/g,'<span class="ok">$1</span>')
+ .replace(/(RECHAZA|rechazada)/g,'<span class="no">$1</span>')
+ .replace(/(sin evidencia)/g,'<span class="wa">$1</span>')}
+function tStop(){if(tTimer){clearTimeout(tTimer);tTimer=null}tBusy=false}
+function tRender(){
+ $("tlist").innerHTML=TERM.map((c,i)=>`<button type="button" class="tcmd ${ORDER[tNextI]===c.id?"next":""}" aria-pressed="${i===tIdx}" data-i="${i}"><b>${c.t}</b><span>${c.d}</span><code>${esc(c.cmd)}</code></button>`).join("");
+ $("tlist").querySelectorAll("button").forEach(b=>b.onclick=()=>tRun(+b.dataset.i));
+ $("tNext").textContent=tNextI<ORDER.length?"Siguiente comando":"Repetir desde el primero";
+ $("tSkip").disabled=!tBusy;
+}
+function tRun(i,instant){
+ tStop();tIdx=i;const c=TERM[i];const scr=$("tscr");
+ const k=ORDER.indexOf(c.id);if(k>=0)tNextI=k+1;
+ const lines=c.out.split("\n"),reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const head=(typed)=>'<span class="pr">'+esc(PROMPT)+'</span>'+esc(typed);
+ const prev=tHist;
+ const finish=()=>{tHist=prev+head(c.cmd)+"\n"+lines.map(colorize).join("\n")+"\n\n";scr.innerHTML=tHist;tBusy=false;tRender();scr.scrollTop=scr.scrollHeight};
+ if(instant||reduce){finish();return}
+ tBusy=true;tRender();let n=0;
+ const typeStep=()=>{n++;scr.innerHTML=prev+head(c.cmd.slice(0,n))+'<span class="cur"></span>';scr.scrollTop=scr.scrollHeight;
+  if(n<c.cmd.length)tTimer=setTimeout(typeStep,22);else tTimer=setTimeout(outStep,350)};
+ let m=0;const outStep=()=>{m++;
+  scr.innerHTML=prev+head(c.cmd)+"\n"+lines.slice(0,m).map(colorize).join("\n")+'<span class="cur"></span>';scr.scrollTop=scr.scrollHeight;
+  if(m<lines.length)tTimer=setTimeout(outStep,c.id==="tests"?80:(c.id==="matrix"?170:110));else finish()};
+ typeStep();
+}
+function tNextCmd(){if(tBusy){tSkipAll();return}
+ if(tNextI>=ORDER.length){tNextI=0;tClear()}
+ tRun(TERM.findIndex(c=>c.id===ORDER[tNextI]))}
+function tSkipAll(){if(!tBusy||tIdx<0)return;tRun(tIdx,true)}
+function tClear(){tStop();tHist="";$("tscr").innerHTML="";tIdx=-1;tNextI=0;tRender()}
+$("tNext").onclick=tNextCmd;$("tSkip").onclick=tSkipAll;$("tClr").onclick=tClear;
+function goTerminal(){showView("terminal");tClear();tHist='<span class="pr">'+esc(PROMPT)+'</span><span class="cur"></span>';$("tscr").innerHTML=tHist;tHist="";tRender();$("tNext").focus()}
+tRender();
+build();init();buildMatrix();buildAgent();
 
 </script></body></html>

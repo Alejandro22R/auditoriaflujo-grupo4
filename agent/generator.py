@@ -19,6 +19,8 @@ INITIAL = [
     {"id": "H6", "enunciado": "El corte mínimo es único.", "check": "unique_cut", "refina": "H6b"},
     {"id": "H7", "enunciado": "Edmonds-Karp nunca usa más caminos de aumento que Ford-Fulkerson.",
      "check": "ek_not_more_than_ff", "refina": "H7b"},
+    {"id": "H10", "enunciado": "Cada camino de aumento de Edmonds-Karp es un camino más corto de la red residual en su momento.",
+     "check": "shortest"},
     {"id": "H8", "enunciado": "Edmonds-Karp corre en tiempo O(V E^2) en cualquier equipo.", "check": None},
     {"id": "H9", "enunciado": "En la red clásica de 4 vértices con capacidad c, Ford-Fulkerson con DFS usa del orden de 2c aumentos.",
      "check": "ff_classic_2c", "origen": "afirmación del asistente de IA (Claude) al escribir el banco de instancias"},

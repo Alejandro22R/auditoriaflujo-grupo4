@@ -27,20 +27,24 @@ def detection_matrix(seed: int = 2026) -> dict:
                 if problems:
                     counts[v] += 1
                     killers.add(name)
-        rows[m.id] = {"nombre": m.nombre, "error": m.error, "sutil": m.subtle,
+        rows[m.id] = {"nombre": m.nombre, "error": m.error, "sutil": m.subtle, "equivalente": m.equivalent,
                       "matriz": counts, "instancias_que_lo_rechazan": len(killers),
                       "detectado": bool(killers)}
     return {"semilla": seed, "instancias": len(bank), "filas": rows}
 
 
 def classify(matrix: dict) -> dict:
-    """Verdadero positivo: mutante rechazado. Falso negativo: mutante que sobrevive.
-    Falso positivo: la implementación correcta rechazada."""
-    rows = matrix["filas"]
-    tp = [k for k, v in rows.items() if k != "control (correcto)" and v["detectado"]]
-    fn = [k for k, v in rows.items() if k != "control (correcto)" and not v["detectado"]]
-    fp = rows["control (correcto)"]["detectado"]
-    return {"verdaderos_positivos": tp, "falsos_negativos": fn, "falso_positivo_en_control": fp}
+    """Verdadero positivo: mutante con error rechazado. Falso negativo: mutante con error que sobrevive.
+    Equivalente aceptado: variante correcta que ningún validador rechaza (resultado esperado).
+    Falso positivo: algoritmo correcto o variante equivalente rechazados."""
+    rows = {k: v for k, v in matrix["filas"].items() if k != "control (correcto)"}
+    tp = [k for k, v in rows.items() if not v["equivalente"] and v["detectado"]]
+    fn = [k for k, v in rows.items() if not v["equivalente"] and not v["detectado"]]
+    eq_ok = [k for k, v in rows.items() if v["equivalente"] and not v["detectado"]]
+    fp = matrix["filas"]["control (correcto)"]["detectado"] or any(
+        v["equivalente"] and v["detectado"] for v in rows.values())
+    return {"verdaderos_positivos": tp, "falsos_negativos": fn, "equivalentes_aceptados": eq_ok,
+            "falso_positivo": fp}
 
 
 def write(path: str = "experiments/results/matriz_deteccion.json", seed: int = 2026) -> dict:

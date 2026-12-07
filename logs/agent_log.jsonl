@@ -1,28 +1,30 @@
-{"evento": "inicio", "semilla": 2026, "max_iter": 3, "generador": "programático", "ts": "2026-11-30T21:44:01-0400"}
-{"evento": "proponer", "iteracion": 1, "hipotesis": ["H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H9"], "ts": "2026-11-30T21:44:01-0400"}
-{"evento": "ejecutar", "iteracion": 1, "hipotesis": "H1", "comprobacion": "feasible", "ts": "2026-11-30T21:44:01-0400"}
-{"evento": "verificar", "iteracion": 1, "hipotesis": "H1", "estado": "aceptada", "instancias": 72, "ts": "2026-11-30T21:44:01-0400"}
-{"evento": "ejecutar", "iteracion": 1, "hipotesis": "H2", "comprobacion": "certificate", "ts": "2026-11-30T21:44:01-0400"}
-{"evento": "verificar", "iteracion": 1, "hipotesis": "H2", "estado": "aceptada", "instancias": 72, "ts": "2026-11-30T21:44:02-0400"}
-{"evento": "ejecutar", "iteracion": 1, "hipotesis": "H3", "comprobacion": "networkx", "ts": "2026-11-30T21:44:02-0400"}
-{"evento": "verificar", "iteracion": 1, "hipotesis": "H3", "estado": "aceptada", "instancias": 72, "ts": "2026-11-30T21:44:02-0400"}
-{"evento": "ejecutar", "iteracion": 1, "hipotesis": "H4", "comprobacion": "ek_equals_ff", "ts": "2026-11-30T21:44:02-0400"}
-{"evento": "verificar", "iteracion": 1, "hipotesis": "H4", "estado": "aceptada", "instancias": 72, "ts": "2026-11-30T21:44:02-0400"}
-{"evento": "ejecutar", "iteracion": 1, "hipotesis": "H5", "comprobacion": "edge_order", "ts": "2026-11-30T21:44:02-0400"}
-{"evento": "verificar", "iteracion": 1, "hipotesis": "H5", "estado": "aceptada", "instancias": 72, "ts": "2026-11-30T21:44:02-0400"}
-{"evento": "ejecutar", "iteracion": 1, "hipotesis": "H6", "comprobacion": "unique_cut", "ts": "2026-11-30T21:44:02-0400"}
-{"evento": "verificar", "iteracion": 1, "hipotesis": "H6", "estado": "rechazada", "contraejemplo": "sin_aristas", "detalle": "dos cortes mínimos distintos: S1=[0], S2=[0, 1]", "ts": "2026-11-30T21:44:02-0400"}
-{"evento": "ejecutar", "iteracion": 1, "hipotesis": "H7", "comprobacion": "ek_not_more_than_ff", "ts": "2026-11-30T21:44:02-0400"}
-{"evento": "verificar", "iteracion": 1, "hipotesis": "H7", "estado": "rechazada", "contraejemplo": "aleatoria_05", "detalle": "EK usó 5 aumentos y FF 4", "ts": "2026-11-30T21:44:02-0400"}
-{"evento": "verificar", "iteracion": 1, "hipotesis": "H8", "estado": "sin evidencia", "detalle": "no hay validador para este enunciado", "ts": "2026-11-30T21:44:02-0400"}
-{"evento": "ejecutar", "iteracion": 1, "hipotesis": "H9", "comprobacion": "ff_classic_2c", "ts": "2026-11-30T21:44:02-0400"}
-{"evento": "verificar", "iteracion": 1, "hipotesis": "H9", "estado": "rechazada", "contraejemplo": "c=10", "detalle": "Ford-Fulkerson con DFS usó 4 aumentos (la afirmación esperaba del orden de 20)", "ts": "2026-11-30T21:44:02-0400"}
-{"evento": "corregir", "iteracion": 1, "hipotesis": "H6", "refinada_como": "H6b", "ts": "2026-11-30T21:44:02-0400"}
-{"evento": "corregir", "iteracion": 1, "hipotesis": "H7", "refinada_como": "H7b", "ts": "2026-11-30T21:44:02-0400"}
-{"evento": "proponer", "iteracion": 2, "hipotesis": ["H6b", "H7b"], "ts": "2026-11-30T21:44:02-0400"}
-{"evento": "ejecutar", "iteracion": 2, "hipotesis": "H6b", "comprobacion": "cut_value_unique", "ts": "2026-11-30T21:44:02-0400"}
-{"evento": "verificar", "iteracion": 2, "hipotesis": "H6b", "estado": "aceptada", "instancias": 72, "ts": "2026-11-30T21:44:03-0400"}
-{"evento": "ejecutar", "iteracion": 2, "hipotesis": "H7b", "comprobacion": "bound", "ts": "2026-11-30T21:44:03-0400"}
-{"evento": "verificar", "iteracion": 2, "hipotesis": "H7b", "estado": "aceptada", "instancias": 72, "ts": "2026-11-30T21:44:03-0400"}
-{"evento": "parada", "iteracion": 3, "motivo": "sin hipótesis rechazadas por refinar", "ts": "2026-11-30T21:44:03-0400"}
-{"evento": "fin", "iteraciones": 2, "ts": "2026-11-30T21:44:03-0400"}
+{"evento": "inicio", "semilla": 2026, "max_iter": 3, "generador": "programático", "ts": "2026-12-07T14:56:48-0400"}
+{"evento": "proponer", "iteracion": 1, "hipotesis": ["H1", "H2", "H3", "H4", "H5", "H6", "H7", "H10", "H8", "H9"], "ts": "2026-12-07T14:56:48-0400"}
+{"evento": "ejecutar", "iteracion": 1, "hipotesis": "H1", "comprobacion": "feasible", "ts": "2026-12-07T14:56:48-0400"}
+{"evento": "verificar", "iteracion": 1, "hipotesis": "H1", "estado": "aceptada", "instancias": 72, "ts": "2026-12-07T14:56:49-0400"}
+{"evento": "ejecutar", "iteracion": 1, "hipotesis": "H2", "comprobacion": "certificate", "ts": "2026-12-07T14:56:49-0400"}
+{"evento": "verificar", "iteracion": 1, "hipotesis": "H2", "estado": "aceptada", "instancias": 72, "ts": "2026-12-07T14:56:49-0400"}
+{"evento": "ejecutar", "iteracion": 1, "hipotesis": "H3", "comprobacion": "networkx", "ts": "2026-12-07T14:56:49-0400"}
+{"evento": "verificar", "iteracion": 1, "hipotesis": "H3", "estado": "aceptada", "instancias": 72, "ts": "2026-12-07T14:56:49-0400"}
+{"evento": "ejecutar", "iteracion": 1, "hipotesis": "H4", "comprobacion": "ek_equals_ff", "ts": "2026-12-07T14:56:49-0400"}
+{"evento": "verificar", "iteracion": 1, "hipotesis": "H4", "estado": "aceptada", "instancias": 72, "ts": "2026-12-07T14:56:49-0400"}
+{"evento": "ejecutar", "iteracion": 1, "hipotesis": "H5", "comprobacion": "edge_order", "ts": "2026-12-07T14:56:49-0400"}
+{"evento": "verificar", "iteracion": 1, "hipotesis": "H5", "estado": "aceptada", "instancias": 72, "ts": "2026-12-07T14:56:49-0400"}
+{"evento": "ejecutar", "iteracion": 1, "hipotesis": "H6", "comprobacion": "unique_cut", "ts": "2026-12-07T14:56:49-0400"}
+{"evento": "verificar", "iteracion": 1, "hipotesis": "H6", "estado": "rechazada", "contraejemplo": "sin_aristas", "detalle": "dos cortes mínimos distintos: S1=[0], S2=[0, 1]", "ts": "2026-12-07T14:56:49-0400"}
+{"evento": "ejecutar", "iteracion": 1, "hipotesis": "H7", "comprobacion": "ek_not_more_than_ff", "ts": "2026-12-07T14:56:49-0400"}
+{"evento": "verificar", "iteracion": 1, "hipotesis": "H7", "estado": "rechazada", "contraejemplo": "aleatoria_05", "detalle": "EK usó 5 aumentos y FF 4", "ts": "2026-12-07T14:56:50-0400"}
+{"evento": "ejecutar", "iteracion": 1, "hipotesis": "H10", "comprobacion": "shortest", "ts": "2026-12-07T14:56:50-0400"}
+{"evento": "verificar", "iteracion": 1, "hipotesis": "H10", "estado": "aceptada", "instancias": 72, "ts": "2026-12-07T14:56:50-0400"}
+{"evento": "verificar", "iteracion": 1, "hipotesis": "H8", "estado": "sin evidencia", "detalle": "no hay validador para este enunciado", "ts": "2026-12-07T14:56:50-0400"}
+{"evento": "ejecutar", "iteracion": 1, "hipotesis": "H9", "comprobacion": "ff_classic_2c", "ts": "2026-12-07T14:56:50-0400"}
+{"evento": "verificar", "iteracion": 1, "hipotesis": "H9", "estado": "rechazada", "contraejemplo": "c=10", "detalle": "Ford-Fulkerson con DFS usó 4 aumentos (la afirmación esperaba del orden de 20)", "ts": "2026-12-07T14:56:50-0400"}
+{"evento": "corregir", "iteracion": 1, "hipotesis": "H6", "refinada_como": "H6b", "ts": "2026-12-07T14:56:50-0400"}
+{"evento": "corregir", "iteracion": 1, "hipotesis": "H7", "refinada_como": "H7b", "ts": "2026-12-07T14:56:50-0400"}
+{"evento": "proponer", "iteracion": 2, "hipotesis": ["H6b", "H7b"], "ts": "2026-12-07T14:56:50-0400"}
+{"evento": "ejecutar", "iteracion": 2, "hipotesis": "H6b", "comprobacion": "cut_value_unique", "ts": "2026-12-07T14:56:50-0400"}
+{"evento": "verificar", "iteracion": 2, "hipotesis": "H6b", "estado": "aceptada", "instancias": 72, "ts": "2026-12-07T14:56:50-0400"}
+{"evento": "ejecutar", "iteracion": 2, "hipotesis": "H7b", "comprobacion": "bound", "ts": "2026-12-07T14:56:50-0400"}
+{"evento": "verificar", "iteracion": 2, "hipotesis": "H7b", "estado": "aceptada", "instancias": 72, "ts": "2026-12-07T14:56:50-0400"}
+{"evento": "parada", "iteracion": 3, "motivo": "sin hipótesis rechazadas por refinar", "ts": "2026-12-07T14:56:50-0400"}
+{"evento": "fin", "iteraciones": 2, "ts": "2026-12-07T14:56:50-0400"}

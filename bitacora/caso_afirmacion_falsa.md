@@ -21,5 +21,9 @@ python agent/run_agent.py     # H9 aparece como rechazada en logs/agent_log.json
 pero que una instancia lo provoque depende de la implementación y del orden de búsqueda; una afirmación plausible no es
 evidencia hasta que se ejecuta. Esto es un hallazgo genuino, no un error sembrado.
 
+**Decisión final.** Lo que hizo el sistema: la hipótesis H9 quedó rechazada con su contraejemplo y la instancia «adversaria» se retiró del banco. [Completar: el equipo confirma que esta es su decisión final y si la presenta como el caso real de la defensa.]
+
+**Reflexión del equipo.** [Completar: qué aprendieron sobre confiar en una afirmación plausible de una IA, y qué cambiarían en su forma de usar el generador. Esta sección la escribe el equipo, no el asistente.]
+
 **Pendiente del equipo.** Confirmar que este es el caso que quieren presentar. Si registran otro caso real durante el trabajo,
 agréguenlo aquí con su evidencia; no se deben fabricar errores.

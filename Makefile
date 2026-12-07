@@ -1,11 +1,13 @@
-.PHONY: all test agent matriz medicion
+.PHONY: all test agent matriz medicion graficas
 all:
-	./run_all.sh
+	python run_all.py
 test:
 	python -m pytest -q
 agent:
-	python agent/run_agent.py
+	python -m agent.run_agent
 matriz:
 	python -m agent.matrix
 medicion:
 	python experiments/medicion_preliminar.py --seed 2026
+graficas:
+	python experiments/graficas.py

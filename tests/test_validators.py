@@ -9,6 +9,7 @@ from validators.complexity_validator import validate_augmentation_bound
 from validators.cut_validator import validate_cut_certificate
 from validators.flow_validator import validate_flow
 from validators.reference import validate_against_reference
+from validators.shortest_path_validator import validate_shortest_paths
 
 
 def altered(**changes):
@@ -81,3 +82,27 @@ def test_v4_acepta_valor_igual_a_networkx():
 @pytest.mark.parametrize("valor", [22, 24, 0, 10**6])
 def test_v4_rechaza_valores_distintos(valor):
     assert validate_against_reference(altered(value=valor)) != []
+
+
+# ------------------------------------------------------------------ V5 camino más corto
+def _trace_with(mutate):
+    t = [(list(p), b) for p, b in clrs_report().trace]
+    mutate(t)
+    return t
+
+
+def test_v5_acepta_la_traza_correcta():
+    assert len(clrs_report().trace) > 0
+    assert validate_shortest_paths(clrs_report()) == []
+
+
+@pytest.mark.parametrize("nombre,r", [
+    ("sin traza", lambda: altered(trace=None)),
+    ("traza vacía (el flujo declarado no se reproduce)", lambda: altered(trace=[])),
+    ("cantidad distinta del cuello de botella", lambda: altered(trace=_trace_with(lambda t: t.__setitem__(0, (t[0][0], t[0][1] + 1))))),
+    ("camino con una arista inexistente", lambda: altered(trace=_trace_with(lambda t: t.__setitem__(0, ([99], 1))))),
+    ("camino más largo que el más corto", lambda: altered(trace=[([0, 4, 2 * 6 + 0], 1)] + clrs_report().trace[1:])),
+    ("se omite el último aumento", lambda: altered(trace=clrs_report().trace[:-1])),
+])
+def test_v5_rechaza_trazas_alteradas(nombre, r):
+    assert validate_shortest_paths(r()) != [], nombre

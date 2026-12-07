@@ -24,6 +24,7 @@ def h_feasible(seed):      return _all_clean(seed, "V1_flujo")
 def h_certificate(seed):   return _all_clean(seed, "V2_corte")
 def h_networkx(seed):      return _all_clean(seed, "V4_networkx")
 def h_bound(seed):         return _all_clean(seed, "V3_cota")
+def h_shortest(seed):      return _all_clean(seed, "V5_camino_corto")
 
 
 def h_ek_equals_ff(seed):
@@ -104,6 +105,6 @@ def h_ff_classic_2c(seed):
 CHECKS = {
     "feasible": h_feasible, "certificate": h_certificate, "networkx": h_networkx,
     "ek_equals_ff": h_ek_equals_ff, "edge_order": h_edge_order, "bound": h_bound,
-    "unique_cut": h_unique_cut, "cut_value_unique": h_cut_value_unique,
+    "shortest": h_shortest, "unique_cut": h_unique_cut, "cut_value_unique": h_cut_value_unique,
     "ek_not_more_than_ff": h_ek_not_more_than_ff, "ff_classic_2c": h_ff_classic_2c,
 }

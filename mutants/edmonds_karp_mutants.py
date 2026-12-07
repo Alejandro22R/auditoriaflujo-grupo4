@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from typing import Callable
 
 from algorithms.maxflow import (FlowNetwork, FlowResult, MinCut, _check_terminals,
-                                _find_path_dfs, min_cut as correct_min_cut)
+                                _find_path_dfs, path_edges, min_cut as correct_min_cut)
 
 MAX_AUGMENTATIONS = 20_000  # tope de seguridad: un mutante que no termina se reporta
 
@@ -57,17 +57,19 @@ def augment_ok(net, parent_edge, s, t):
 def run(net, s, t, finder, augment, accumulate="sum") -> FlowResult:
     _check_terminals(net, s, t)
     net.reset()
-    value, augmentations, counter = 0, 0, [0]
+    value, augmentations, counter, trace = 0, 0, [0], []
     while True:
         parent_edge = finder(net, s, t, counter)
         if parent_edge is None:
             break
+        path = path_edges(net, parent_edge, s, t)
         b = augment(net, parent_edge, s, t)
+        trace.append((path, b))
         value = value + b if accumulate == "sum" else b   # M5 usa accumulate="last"
         augmentations += 1
         if augmentations > MAX_AUGMENTATIONS:
             raise MutantNonTermination("el mutante no termina")
-    return FlowResult(value, augmentations, counter[0], net.flows())
+    return FlowResult(value, augmentations, counter[0], net.flows(), trace)
 
 
 # ---------------------------------------------------------------- mutaciones
@@ -172,6 +174,27 @@ def bfs_adyacencia_truncada(net, s, t, counter):
     return None
 
 
+def bfs_adyacencia_inversa(net, s, t, counter):
+    """M9 (equivalente): BFS que recorre la adyacencia en orden inverso. Elige otros caminos
+    de igual longitud, pero siempre uno más corto: el algoritmo sigue siendo Edmonds-Karp."""
+    visited = [False] * net.n
+    parent_edge = [-1] * net.n
+    visited[s] = True
+    queue = deque([s])
+    while queue:
+        u = queue.popleft()
+        for e in reversed(net.adj[u]):                   # CAMBIO: orden de desempate
+            counter[0] += 1
+            v = net.to[e]
+            if net.cap[e] > 0 and not visited[v]:
+                visited[v] = True
+                parent_edge[v] = e
+                if v == t:
+                    return parent_edge
+                queue.append(v)
+    return None
+
+
 @dataclass
 class Mutant:
     id: str
@@ -180,6 +203,7 @@ class Mutant:
     subtle: bool
     algorithm: Callable
     cut: Callable
+    equivalent: bool = False   # True: sigue siendo Edmonds-Karp correcto (no debe ser rechazado)
 
 
 def _alg(finder, augment, accumulate="sum"):
@@ -203,4 +227,6 @@ MUTANTS = [
            _alg(_find_path_dfs, augment_ok), correct_min_cut),
     Mutant("M8", "valor = último aumento", "acumulador: = en lugar de +=", False,
            _alg(bfs_ok, augment_ok, accumulate="last"), correct_min_cut),
+    Mutant("M9", "BFS con adyacencia inversa", "cambia el desempate, no el algoritmo (equivalente)", False,
+           _alg(bfs_adyacencia_inversa, augment_ok), correct_min_cut, equivalent=True),
 ]

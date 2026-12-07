@@ -14,6 +14,7 @@ from validators.cut_validator import validate_cut_certificate
 from validators.flow_validator import validate_flow
 from validators.reference import validate_against_reference
 from validators.report import make_report
+from validators.shortest_path_validator import validate_shortest_paths
 
 SETTINGS = dict(max_examples=300, derandomize=True, deadline=None)
 
@@ -37,6 +38,7 @@ def test_todos_los_validadores_aceptan_edmonds_karp(built):
     assert validate_cut_certificate(report) == []
     assert validate_augmentation_bound(report) == []
     assert validate_against_reference(report) == []   # diferencial contra NetworkX
+    assert validate_shortest_paths(report) == []      # cada aumento es un camino más corto
 
 
 @settings(**SETTINGS)

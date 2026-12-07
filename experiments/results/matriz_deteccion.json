@@ -8,7 +8,8 @@
           "V1_flujo": 0,
           "V2_corte": 0,
           "V3_cota": 0,
-          "V4_networkx": 0
+          "V4_networkx": 0,
+          "V5_camino_corto": 0
         },
         "detectado": false
       },
@@ -16,11 +17,13 @@
         "nombre": "sin aristas inversas",
         "error": "omisión de la red residual inversa",
         "sutil": false,
+        "equivalente": false,
         "matriz": {
           "V1_flujo": 0,
           "V2_corte": 1,
           "V3_cota": 0,
-          "V4_networkx": 1
+          "V4_networkx": 1,
+          "V5_camino_corto": 1
         },
         "instancias_que_lo_rechazan": 1,
         "detectado": true
@@ -29,11 +32,13 @@
         "nombre": "cuello de botella máximo",
         "error": "operador (max por min)",
         "sutil": false,
+        "equivalente": false,
         "matriz": {
           "V1_flujo": 24,
           "V2_corte": 13,
           "V3_cota": 0,
-          "V4_networkx": 22
+          "V4_networkx": 22,
+          "V5_camino_corto": 24
         },
         "instancias_que_lo_rechazan": 24,
         "detectado": true
@@ -42,11 +47,13 @@
         "nombre": "cuello sin última arista",
         "error": "frontera: índice del camino",
         "sutil": true,
+        "equivalente": false,
         "matriz": {
           "V1_flujo": 17,
           "V2_corte": 4,
           "V3_cota": 0,
-          "V4_networkx": 16
+          "V4_networkx": 16,
+          "V5_camino_corto": 17
         },
         "instancias_que_lo_rechazan": 17,
         "detectado": true
@@ -55,11 +62,13 @@
         "nombre": "corte con capacidades originales",
         "error": "red equivocada al extraer el corte",
         "sutil": false,
+        "equivalente": false,
         "matriz": {
           "V1_flujo": 0,
           "V2_corte": 45,
           "V3_cota": 0,
-          "V4_networkx": 0
+          "V4_networkx": 0,
+          "V5_camino_corto": 0
         },
         "instancias_que_lo_rechazan": 45,
         "detectado": true
@@ -68,11 +77,13 @@
         "nombre": "no actualiza la inversa",
         "error": "actualización residual incompleta",
         "sutil": false,
+        "equivalente": false,
         "matriz": {
           "V1_flujo": 45,
           "V2_corte": 45,
           "V3_cota": 0,
-          "V4_networkx": 1
+          "V4_networkx": 1,
+          "V5_camino_corto": 45
         },
         "instancias_que_lo_rechazan": 45,
         "detectado": true
@@ -81,40 +92,61 @@
         "nombre": "adyacencia truncada",
         "error": "índice: límite del recorrido de aristas",
         "sutil": true,
+        "equivalente": false,
         "matriz": {
           "V1_flujo": 0,
           "V2_corte": 26,
           "V3_cota": 0,
-          "V4_networkx": 26
+          "V4_networkx": 26,
+          "V5_camino_corto": 27
         },
-        "instancias_que_lo_rechazan": 26,
+        "instancias_que_lo_rechazan": 27,
         "detectado": true
       },
       "M7": {
         "nombre": "DFS en vez de BFS",
         "error": "cambia el orden de búsqueda (equivalente en corrección)",
         "sutil": false,
+        "equivalente": false,
         "matriz": {
           "V1_flujo": 0,
           "V2_corte": 0,
           "V3_cota": 0,
-          "V4_networkx": 0
+          "V4_networkx": 0,
+          "V5_camino_corto": 18
         },
-        "instancias_que_lo_rechazan": 0,
-        "detectado": false
+        "instancias_que_lo_rechazan": 18,
+        "detectado": true
       },
       "M8": {
         "nombre": "valor = último aumento",
         "error": "acumulador: = en lugar de +=",
         "sutil": false,
+        "equivalente": false,
         "matriz": {
           "V1_flujo": 28,
           "V2_corte": 28,
           "V3_cota": 0,
-          "V4_networkx": 28
+          "V4_networkx": 28,
+          "V5_camino_corto": 0
         },
         "instancias_que_lo_rechazan": 28,
         "detectado": true
+      },
+      "M9": {
+        "nombre": "BFS con adyacencia inversa",
+        "error": "cambia el desempate, no el algoritmo (equivalente)",
+        "sutil": false,
+        "equivalente": true,
+        "matriz": {
+          "V1_flujo": 0,
+          "V2_corte": 0,
+          "V3_cota": 0,
+          "V4_networkx": 0,
+          "V5_camino_corto": 0
+        },
+        "instancias_que_lo_rechazan": 0,
+        "detectado": false
       }
     }
   },
@@ -126,11 +158,13 @@
       "M4",
       "M5",
       "M6",
+      "M7",
       "M8"
     ],
-    "falsos_negativos": [
-      "M7"
+    "falsos_negativos": [],
+    "equivalentes_aceptados": [
+      "M9"
     ],
-    "falso_positivo_en_control": false
+    "falso_positivo": false
   }
 }

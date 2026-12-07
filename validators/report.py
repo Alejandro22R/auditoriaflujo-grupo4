@@ -21,6 +21,7 @@ class Report:
     value: int
     cut_side: set[int] | None = None
     augmentations: int | None = None
+    trace: list | None = None
     meta: dict = field(default_factory=dict)
 
 
@@ -35,4 +36,5 @@ def make_report(net, s, t, result, cut=None) -> Report:
         value=result.value,
         cut_side=None if cut is None else set(cut.source_side),
         augmentations=result.augmentations,
+        trace=getattr(result, "trace", None),
     )

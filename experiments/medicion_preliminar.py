@@ -14,7 +14,9 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import platform
+import subprocess
 import statistics as stats
 import sys
 import time
@@ -28,6 +30,7 @@ from validators.cut_validator import validate_cut_certificate  # noqa: E402
 from validators.flow_validator import validate_flow  # noqa: E402
 from validators.reference import validate_against_reference  # noqa: E402
 from validators.report import make_report  # noqa: E402
+from validators.shortest_path_validator import validate_shortest_paths  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "results"
 SIZES = [50, 100, 200, 400]
@@ -71,6 +74,8 @@ def main(seed: int):
                     dt = time.perf_counter() - t0
                     rep_obj = make_report(net, s, t, res, min_cut(net, s))
                     bad = validate_flow(rep_obj) + validate_cut_certificate(rep_obj) + validate_against_reference(rep_obj)
+                    if name == "edmonds_karp":   # V5 aplica solo a Edmonds-Karp (FF con DFS no usa caminos más cortos)
+                        bad += validate_shortest_paths(rep_obj)
                     if bad:
                         raise SystemExit(f"validación fallida en {family} n={n} rep={rep} {name}: {bad[0]}")
                     raw.append({"familia": family, "n": net.n, "m": len(net.to) // 2, "rep": rep,
@@ -94,7 +99,13 @@ def main(seed: int):
         w = csv.DictWriter(fh, fieldnames=list(summary[0]))
         w.writeheader()
         w.writerows(summary)
+    try:
+        commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True,
+                                cwd=Path(__file__).resolve().parents[1]).stdout.strip() or "sin git"
+    except OSError:
+        commit = "sin git"
     env = {"python": platform.python_version(), "sistema": platform.platform(), "procesador": platform.processor(),
+           "nucleos_logicos": os.cpu_count(), "commit": commit,
            "semilla": seed, "tamanos": SIZES, "repeticiones": REPS}
     (OUT / "ambiente.json").write_text(json.dumps(env, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"{len(raw)} corridas validadas; resultados en {OUT}")
